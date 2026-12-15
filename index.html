@@ -120,9 +120,14 @@ input:focus{box-shadow:0 0 0 4px #ff91bd35;border-color:#d84e91}
 
 
 /* Added memories gallery page */
+#galleryPage{display:none;overflow-x:hidden;overflow-y:visible;align-items:center;justify-content:flex-start}
+#galleryPage.active{display:flex;min-height:100vh}
+
 .galleryGrid{position:relative;z-index:2;width:min(96vw,900px);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:4px 2px 20px}
-.galleryItem{width:100%;aspect-ratio:3/4;object-fit:cover;border:6px solid #fff;border-radius:12px;box-shadow:0 8px 22px #8e3a6540;opacity:0;transform:translateY(65px);animation:galleryRise .8s ease forwards}
+.galleryCard{width:100%;opacity:0;transform:translateY(70px);animation:galleryRise .9s ease forwards}
+.galleryItem{display:block;width:100%;aspect-ratio:3/4;object-fit:cover;border:6px solid #fff;border-radius:12px;box-shadow:0 8px 22px #8e3a6540;animation:galleryBob 2.8s ease-in-out infinite alternate}
 @keyframes galleryRise{to{opacity:1;transform:translateY(0)}}
+@keyframes galleryBob{from{transform:translateY(0) rotate(-1deg)}to{transform:translateY(-13px) rotate(1deg)}}
 @media(min-width:650px){.galleryGrid{grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}}
 </style>
 
@@ -453,7 +458,14 @@ const musicFile='Finding Her ❤️‍🩹🌸 Emotional love music _findingher 
 const asset=name=>repo+encodeURIComponent(name).replace(/%2F/g,'/');
 function buildGallery(){
  const grid=$('galleryGrid');if(!grid||grid.dataset.ready==='1')return;grid.dataset.ready='1';
- photoFiles.forEach((file,i)=>{const img=document.createElement('img');img.className='galleryItem';img.src=asset(file);img.alt='Memory photo '+(i+1);img.loading='lazy';img.style.animationDelay=(Math.min(i,18)*.07)+'s';img.onerror=()=>img.remove();grid.appendChild(img);});
+ photoFiles.forEach((file,i)=>{
+  const card=document.createElement('div');card.className='galleryCard';
+  card.style.animationDelay=(Math.min(i,24)*.09)+'s';
+  const img=document.createElement('img');img.className='galleryItem';
+  img.src=asset(file);img.alt='Memory photo '+(i+1);img.loading='lazy';
+  img.style.animationDelay=(i%5*.18)+'s';
+  img.onerror=()=>card.remove();card.appendChild(img);grid.appendChild(card);
+ });
 }
 
 const titles=['I Know I Hurt You','You Mean Everything',"I'm Truly Sorry",'A Little Peace Offering','Please Forgive Me',"I Promise I'll Do Better"];
