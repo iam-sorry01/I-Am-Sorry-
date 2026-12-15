@@ -1,28 +1,43 @@
 <!DOCTYPE html>
 <html lang="bn">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Tanha's Little World ♡</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;500;600&family=Noto+Serif+Bengali:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-*{box-sizing:border-box} :root{--pink:#ff75ad;--rose:#c83e7b;--ink:#74304f}
+*{box-sizing:border-box}
+:root{--pink:#ff75ad;--rose:#c83e7b;--ink:#74304f}
 body{margin:0;font-family:Georgia,serif;color:var(--ink);background:#ffe8f2;overflow-x:hidden}
-.page{display:none;min-height:100vh;position:relative;overflow:hidden;padding:24px 14px 40px;align-items:center;justify-content:center;text-align:center;background:radial-gradient(circle at 15% 20%,#fff 0 2px,transparent 3px),radial-gradient(circle at 80% 30%,#fff9 0 3px,transparent 4px),linear-gradient(135deg,#ffd5e7,#fff4fa 48%,#ffc8df)}
-.page.active{display:flex;flex-direction:column}.page:before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 100%,#ff8cbd55,transparent 60%);animation:glow 5s ease-in-out infinite alternate}
+.page{display:none;min-height:100vh;position:relative;overflow-x:hidden;overflow-y:visible;padding:24px 14px 40px;align-items:center;justify-content:center;text-align:center;background:radial-gradient(circle at 15% 20%,#fff 0 2px,transparent 3px),radial-gradient(circle at 80% 30%,#fff9 0 3px,transparent 4px),linear-gradient(135deg,#ffd5e7,#fff4fa 48%,#ffc8df)}
+.page.active{display:flex;flex-direction:column}
+.page:before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 100%,#ff8cbd55,transparent 60%);animation:glow 5s ease-in-out infinite alternate}
 @keyframes glow{to{filter:hue-rotate(22deg);opacity:.6}}
 .panel{position:relative;z-index:2;width:min(94vw,520px);padding:22px 18px;background:#ffffffeb;border:1px solid #fff;border-radius:25px;box-shadow:0 15px 45px #a83d7040}
-h1,h2{font-weight:normal;margin:8px 0 14px;color:#b43d77}p{line-height:1.75;font-size:16px;white-space:pre-wrap;margin:12px 0}
-button{border:0;border-radius:30px;padding:11px 23px;margin:8px 5px;background:linear-gradient(135deg,#ff91bd,#d84e91);color:white;font-size:15px;box-shadow:0 6px 18px #d84e9160;cursor:pointer}button.secondary{background:#fff;color:#a34b75;border:1px solid #f3bfd4}
+h1,h2{font-weight:normal;margin:8px 0 14px;color:#b43d77}
+p{line-height:1.75;font-size:16px;white-space:pre-wrap;margin:12px 0}
+button{border:0;border-radius:30px;padding:11px 23px;margin:8px 5px;background:linear-gradient(135deg,#ff91bd,#d84e91);color:white;font-size:15px;box-shadow:0 6px 18px #d84e9160;cursor:pointer}
+button.secondary{background:#fff;color:#a34b75;border:1px solid #f3bfd4}
 input[type=password],input[type=text]{border:1px solid #ed9fc2;border-radius:12px;padding:13px;font-size:18px;text-align:center;width:min(240px,85%);outline:none;color:#74304f;background:#fff}
 input:focus{box-shadow:0 0 0 4px #ff91bd35;border-color:#d84e91}
 .muted{font-size:13px;color:#a76c89;min-height:18px}
-.sorryPanel{width:min(94vw,500px);padding:21px 19px 23px}.topDecor{font-size:25px;letter-spacing:7px}.count{font-size:12px;color:#b47793;margin:7px 0 10px}
+.sorryPanel{width:min(94vw,500px);padding:21px 19px 23px}
+.topDecor{font-size:25px;letter-spacing:7px}
+.count{font-size:12px;color:#b47793;margin:7px 0 10px}
 .mediaBox{height:154px;width:154px;margin:10px auto 13px;border-radius:24px;background:linear-gradient(135deg,#ffe0ed,#fff8fc);border:2px solid #fff;display:flex;align-items:center;justify-content:center;overflow:hidden;box-shadow:0 8px 24px #d66b9b35,inset 0 0 25px #f7a9ca55}
-.mediaBox video,.mediaBox img{width:100%;height:100%;object-fit:contain}.sorryTitle{font-size:25px;font-style:italic;color:#bd4b80;margin:8px 0 12px}.caption{min-height:100px;background:#fff;border-radius:17px;padding:14px 13px;box-shadow:0 5px 15px #a83d701b;font-size:15px;line-height:1.65}
-.navButtons{display:flex;justify-content:center;gap:8px}.navButtons button{min-width:105px}.float{position:fixed;z-index:8;bottom:-55px;pointer-events:none;animation:floatUp linear forwards;filter:drop-shadow(0 3px 5px #c34d8260)}@keyframes floatUp{to{transform:translateY(-120vh) rotate(360deg) scale(1.5);opacity:0}}
+.mediaBox video,.mediaBox img{width:100%;height:100%;object-fit:contain}
+.sorryTitle{font-size:25px;font-style:italic;color:#bd4b80;margin:8px 0 12px}
+.caption{min-height:100px;background:#fff;border-radius:17px;padding:14px 13px;box-shadow:0 5px 15px #a83d701b;font-size:15px;line-height:1.65}
+.navButtons{display:flex;justify-content:center;gap:8px}
+.navButtons button{min-width:105px}
+.float{position:fixed;z-index:8;bottom:-55px;pointer-events:none;animation:floatUp linear forwards;filter:drop-shadow(0 3px 5px #c34d8260)}
+@keyframes floatUp{to{transform:translateY(-120vh) rotate(360deg) scale(1.5);opacity:0}}
 #transition{display:none;position:fixed;inset:0;z-index:30;background:radial-gradient(circle at center,#fff 0%,#ffe5f1 38%,#f7a6ca 100%);overflow:hidden;pointer-events:none;opacity:0}
 #transition.active{display:block;animation:luxFade 3.4s ease forwards}
 @keyframes luxFade{0%{opacity:0}12%,78%{opacity:1}100%{opacity:0}}
-.portal{position:absolute;left:50%;top:50%;width:18vmin;height:18vmin;min-width:100px;min-height:100px;border:2px solid #fff;border-radius:50%;transform:translate(-50%,-50%) scale(.1);box-shadow:0 0 25px #fff,0 0 65px #ed6da7, inset 0 0 25px #fff;animation:portalOpen 3.1s cubic-bezier(.16,.8,.2,1) forwards}
+.portal{position:absolute;left:50%;top:50%;width:18vmin;height:18vmin;min-width:100px;min-height:100px;border:2px solid #fff;border-radius:50%;transform:translate(-50%,-50%) scale(.1);box-shadow:0 0 25px #fff,0 0 65px #ed6da7,inset 0 0 25px #fff;animation:portalOpen 3.1s cubic-bezier(.16,.8,.2,1) forwards}
 .portal:before,.portal:after{content:"";position:absolute;inset:-18px;border:2px solid #fff9;border-radius:50%;animation:ringSpin 2.4s linear infinite}
 .portal:after{inset:-38px;border-color:#e45d9a88;animation-direction:reverse;animation-duration:3.2s}
 @keyframes portalOpen{0%{transform:translate(-50%,-50%) scale(.1);opacity:0}25%{opacity:1}72%{transform:translate(-50%,-50%) scale(9);opacity:1}100%{transform:translate(-50%,-50%) scale(18);opacity:0}}
@@ -31,21 +46,167 @@ input:focus{box-shadow:0 0 0 4px #ff91bd35;border-color:#d84e91}
 @keyframes wordGlow{0%{opacity:0;letter-spacing:10px;filter:blur(8px)}25%,70%{opacity:1;letter-spacing:2px;filter:blur(0)}100%{opacity:0;letter-spacing:14px;filter:blur(8px)}}
 .spark{position:absolute;left:var(--x);top:var(--y);font-size:var(--s);opacity:0;animation:sparkFly 2.5s ease-out forwards;animation-delay:var(--d)}
 @keyframes sparkFly{0%{opacity:0;transform:translate(0,35px) scale(.2) rotate(0)}20%{opacity:1}100%{opacity:0;transform:translate(var(--dx),-150px) scale(1.7) rotate(240deg)}}
-.bloom{position:absolute;left:var(--x);top:var(--y);font-size:var(--s);opacity:0;transform:scale(.05);animation:bloom 3.5s ease-in-out forwards;animation-delay:var(--d)}@keyframes bloom{0%{opacity:0;transform:scale(.05) rotate(-30deg)}25%{opacity:1;transform:scale(1.2) rotate(20deg)}68%{opacity:1;transform:scale(4.5) rotate(90deg)}100%{opacity:0;transform:scale(8) rotate(160deg)}}
-#flowerRain{position:fixed;inset:0;z-index:10;display:none;overflow:hidden;pointer-events:none;background:linear-gradient(#ffe4f0aa,#fff2f8aa)}.rainFlower{position:absolute;top:-70px;left:var(--x);font-size:var(--s);animation:fall var(--t) linear forwards}@keyframes fall{to{transform:translateY(115vh) rotate(700deg) scale(1.35);opacity:.2}}
-.letterStage{width:min(95vw,760px);display:flex;align-items:center;justify-content:center;gap:14px;position:relative;z-index:2;min-height:390px}.giftBox{width:42%;height:230px;position:relative;flex-shrink:0;transition:transform 1.5s ease,opacity 1s ease}.boxBase{position:absolute;bottom:0;left:4%;width:92%;height:155px;background:linear-gradient(135deg,#f49ac0,#c94d85);border:3px solid #fbd2e2;border-radius:10px 10px 20px 20px;box-shadow:0 15px 25px #8c3d6545}.boxBase:after{content:"";position:absolute;left:42%;height:100%;width:16%;background:#ffe2a7}.boxLid{position:absolute;top:35px;left:0;width:100%;height:55px;background:linear-gradient(135deg,#ffc5da,#df6c9d);border:3px solid #ffe0eb;border-radius:10px;transform-origin:left bottom;transition:transform 1.1s ease;z-index:3}.boxLid:after{content:"🎀";position:absolute;left:42%;top:-27px;font-size:38px}.giftBox.open .boxLid{transform:translate(-20px,-90px) rotate(-22deg)}.giftBox.slide{transform:translateX(-8vw);opacity:.95}.paper{width:55%;height:360px;min-height:0;flex-shrink:0;overflow-y:auto;overscroll-behavior:contain;padding:20px 16px;background:#fffdf7;border:1px solid #ead8c9;box-shadow:0 12px 30px #87456330;transform:translateY(80px) scale(.75);opacity:0;transition:transform 1.5s ease,opacity 1.5s ease;text-align:left;z-index:4}.paper.show{transform:translateY(0) scale(1);opacity:1}.paper p{font-size:14px;line-height:1.7;margin:0}
-.heart{font-size:70px;display:inline-block;cursor:pointer;filter:drop-shadow(0 5px 12px #e84c8b70);animation:pulse 1.1s infinite}@keyframes pulse{50%{transform:scale(1.18)}}.meter{height:18px;border-radius:20px;background:#f8d5e4;overflow:hidden;margin:15px 0}.meterFill{height:100%;width:0;background:linear-gradient(90deg,#ff8ab8,#d83e83);transition:width 2.7s ease}
-.boxes{width:min(94vw,600px);display:grid;gap:16px;position:relative;z-index:2}.choice{display:flex;align-items:center;gap:16px;text-align:left;padding:17px;background:#fffafde8;border:1px solid #fff;border-radius:22px;box-shadow:0 9px 25px #a83d7040;cursor:pointer}.choiceIcon{width:76px;height:76px;display:grid;place-items:center;border-radius:18px;background:linear-gradient(135deg,#ffd2e4,#fff);font-size:36px;flex-shrink:0}.choice strong{font-size:18px;color:#a52e69}.choice small{display:block;color:#9d6c83;margin-top:5px}
-#photoLayer{position:fixed;inset:0;z-index:25;display:none;overflow:hidden;background:#ffeaf3ed}.photo{position:absolute;width:115px;height:145px;object-fit:cover;border:7px solid white;border-bottom-width:18px;border-radius:5px;box-shadow:0 8px 25px #8e3a6540;animation:photoRise 6s ease-in-out forwards}@keyframes photoRise{0%{transform:translateY(110vh) scale(.25) rotate(-15deg);opacity:0}25%{opacity:1}75%{transform:translateY(25vh) scale(1.15) rotate(8deg);opacity:1}100%{transform:translateY(-35vh) scale(1.6) rotate(-8deg);opacity:0}}\n.photo.second{animation-name:photoSweep;animation-timing-function:cubic-bezier(.2,.75,.25,1)}@keyframes photoSweep{0%{transform:translate(-45vw,100vh) scale(.3) rotate(-35deg);opacity:0}18%{opacity:1}55%{transform:translate(0,0) scale(1.05) rotate(12deg);opacity:1}78%{transform:translate(10vw,-18vh) scale(1.18) rotate(-9deg);opacity:1}100%{transform:translate(55vw,-110vh) scale(.45) rotate(30deg);opacity:0}}
+.bloom{position:absolute;left:var(--x);top:var(--y);font-size:var(--s);opacity:0;transform:scale(.05);animation:bloom 3.5s ease-in-out forwards;animation-delay:var(--d)}
+@keyframes bloom{0%{opacity:0;transform:scale(.05) rotate(-30deg)}25%{opacity:1;transform:scale(1.2) rotate(20deg)}68%{opacity:1;transform:scale(4.5) rotate(90deg)}100%{opacity:0;transform:scale(8) rotate(160deg)}}
+#flowerRain{position:fixed;inset:0;z-index:10;display:none;overflow:hidden;pointer-events:none;background:linear-gradient(#ffe4f0aa,#fff2f8aa)}
+.rainFlower{position:absolute;top:-70px;left:var(--x);font-size:var(--s);animation:fall var(--t) linear forwards}
+@keyframes fall{to{transform:translateY(115vh) rotate(700deg) scale(1.35);opacity:.2}}
+.letterStage{width:min(95vw,760px);display:flex;align-items:center;justify-content:center;gap:14px;position:relative;z-index:2;min-height:390px}
+.giftBox{width:42%;height:230px;position:relative;flex-shrink:0;transition:transform 1.5s ease,opacity 1s ease}
+.boxBase{position:absolute;bottom:0;left:4%;width:92%;height:155px;background:linear-gradient(135deg,#f49ac0,#c94d85);border:3px solid #fbd2e2;border-radius:10px 10px 20px 20px;box-shadow:0 15px 25px #8c3d6545}
+.boxBase:after{content:"";position:absolute;left:42%;height:100%;width:16%;background:#ffe2a7}
+.boxLid{position:absolute;top:35px;left:0;width:100%;height:55px;background:linear-gradient(135deg,#ffc5da,#df6c9d);border:3px solid #ffe0eb;border-radius:10px;transform-origin:left bottom;transition:transform 1.1s ease;z-index:3}
+.boxLid:after{content:"🎀";position:absolute;left:42%;top:-27px;font-size:38px}
+.giftBox.open .boxLid{transform:translate(-20px,-90px) rotate(-22deg)}
+.giftBox.slide{transform:translateX(-3vw);opacity:.95}
+.paper{width:55%;height:auto;min-height:360px;min-width:0;flex:1 1 55%;overflow:visible;overscroll-behavior:contain;padding:20px 16px;background:#fffdf7;border:1px solid #ead8c9;box-shadow:0 12px 30px #87456330;transform:translateY(80px) scale(.75);opacity:0;transition:transform 1.5s ease,opacity 1.5s ease;text-align:left;z-index:4}
+.paper.show{transform:translateY(0) scale(1);opacity:1}
+.paper p{font-family:"Noto Serif Bengali","Noto Sans Bengali",serif;font-size:16px;line-height:2;margin:0;white-space:pre-wrap;overflow-wrap:break-word;word-break:normal;letter-spacing:0;text-align:left}
+.heart{font-size:70px;display:inline-block;cursor:pointer;filter:drop-shadow(0 5px 12px #e84c8b70);animation:pulse 1.1s infinite}
+@keyframes pulse{50%{transform:scale(1.18)}}
+.meter{height:18px;border-radius:20px;background:#f8d5e4;overflow:hidden;margin:15px 0}
+.meterFill{height:100%;width:0;background:linear-gradient(90deg,#ff8ab8,#d83e83);transition:width 2.7s ease}
+.boxes{width:min(94vw,600px);display:grid;gap:16px;position:relative;z-index:2}
+.choice{display:flex;align-items:center;gap:16px;text-align:left;padding:17px;background:#fffafde8;border:1px solid #fff;border-radius:22px;box-shadow:0 9px 25px #a83d7040;cursor:pointer}
+.choiceIcon{width:76px;height:76px;display:grid;place-items:center;border-radius:18px;background:linear-gradient(135deg,#ffd2e4,#fff);font-size:36px;flex-shrink:0}
+.choice strong{font-size:18px;color:#a52e69}
+.choice small{display:block;color:#9d6c83;margin-top:5px}
+#photoLayer{position:fixed;inset:0;z-index:25;display:none;overflow:hidden;background:#ffeaf3ed}
+.photo{position:absolute;width:115px;height:145px;object-fit:cover;border:7px solid white;border-bottom-width:18px;border-radius:5px;box-shadow:0 8px 25px #8e3a6540;animation:photoRise 6s ease-in-out forwards}
+@keyframes photoRise{0%{transform:translateY(110vh) scale(.25) rotate(-15deg);opacity:0}25%{opacity:1}75%{transform:translateY(25vh) scale(1.15) rotate(8deg);opacity:1}100%{transform:translateY(-35vh) scale(1.6) rotate(-8deg);opacity:0}}
+.photo.second{animation-name:photoSweep;animation-timing-function:cubic-bezier(.2,.75,.25,1)}
+@keyframes photoSweep{0%{transform:translate(-45vw,100vh) scale(.3) rotate(-35deg);opacity:0}18%{opacity:1}55%{transform:translate(0,0) scale(1.05) rotate(12deg);opacity:1}78%{transform:translate(10vw,-18vh) scale(1.18) rotate(-9deg);opacity:1}100%{transform:translate(55vw,-110vh) scale(.45) rotate(30deg);opacity:0}}
 #effectLayer{position:fixed;inset:0;z-index:22;pointer-events:none;overflow:hidden;display:none}
-@media(max-width:560px){.letterStage{gap:8px;min-height:350px}.giftBox{width:38%;height:190px}.boxBase{height:125px}.paper{width:60%;height:330px;padding:14px 11px;min-height:0}.paper p{font-size:12px}.panel{padding:20px 15px}.mediaBox{width:145px;height:145px}.sorryTitle{font-size:23px}.caption{font-size:14px}}
-</style></head><body>
+@media(max-width:560px){
+ .letterStage{width:100%;max-width:520px;min-height:0;gap:14px;flex-direction:column;padding:8px 0}
+ .giftBox{width:150px;height:125px;flex:0 0 125px;margin:0 auto}
+ .boxBase{height:88px}
+ .boxLid{top:22px;height:42px}
+ .boxLid:after{font-size:30px;top:-23px}
+ .giftBox.slide{transform:translateY(-4px) scale(.82);opacity:.9}
+ .paper{width:100%;height:auto;min-height:0;flex:0 0 auto;padding:20px 17px;min-width:0;overflow:visible;border-radius:12px}
+ .paper p{font-family:"Noto Serif Bengali","Noto Sans Bengali",serif;font-size:16px;line-height:2.05;letter-spacing:0;word-spacing:1px;overflow-wrap:break-word;word-break:normal;text-align:left}
+ .panel{padding:20px 15px}
+ .mediaBox{width:145px;height:145px}
+ .sorryTitle{font-size:23px}
+ .caption{font-size:14px}
+}
+
+/* Have you forgiven me? page */
+.forgivePanel{width:min(94vw,520px);padding:24px 18px;background:#ffffffed;border:1px solid #fff;border-radius:28px;box-shadow:0 18px 55px #a83d7048;position:relative;z-index:2}
+.forgiveHeading{font-size:clamp(25px,6vw,34px);text-shadow:0 3px 16px #ffb4d1}
+.videoSticker{width:142px;height:142px;margin:16px auto;border-radius:50%;padding:5px;background:linear-gradient(135deg,#fff,#ff8fbd,#d84e91);box-shadow:0 0 0 5px #fff9,0 10px 30px #d84e9160;overflow:hidden;animation:stickerFloat 3s ease-in-out infinite}
+.videoSticker video{width:100%;height:100%;object-fit:cover;border-radius:50%;display:block;background:#ffe4f0}
+@keyframes stickerFloat{50%{transform:translateY(-7px) rotate(2deg);box-shadow:0 0 0 7px #fff8,0 15px 38px #d84e9175}}
+.forgiveButtons{position:relative;display:flex;justify-content:center;align-items:center;gap:14px;min-height:170px;width:min(92vw,380px);margin:15px auto 4px;overflow:visible}
+.forgiveButtons button{min-width:112px}
+#noBtn{z-index:4;touch-action:manipulation}
+#yesBtn{position:relative;z-index:3;min-width:112px}
+#yesVideoBox{display:none;margin:18px auto 8px;animation:yesReveal .8s ease both}
+#yesVideo{display:block;width:min(100%,360px);max-height:58vh;margin:auto;border-radius:22px;border:5px solid white;box-shadow:0 12px 35px #d84e9150;background:#ffe4f0}
+@keyframes yesReveal{from{opacity:0;transform:translateY(18px) scale(.92)}to{opacity:1;transform:translateY(0) scale(1)}}
+#yesMessage{display:none;animation:yesReveal .8s ease both}
+#yesMessage h2{font-size:32px}
+.yesLoveLine{font-size:clamp(23px,6vw,31px);font-weight:bold;line-height:1.55;color:#d83e83;text-shadow:1px 1px 0 #fff,2px 2px 0 #f7a0c4,3px 3px 0 #d45a91,0 0 18px #ff9bc6;transform:perspective(350px) rotateX(7deg);animation:love3D 1.4s ease-in-out infinite alternate}
+@keyframes love3D{to{transform:perspective(350px) rotateX(-5deg) translateY(-3px);text-shadow:2px 3px 0 #fff,4px 5px 0 #e987b1,6px 7px 0 #bd4b80,0 0 25px #ff8fbd}}
+#fireworksLayer{position:fixed;inset:0;z-index:50;pointer-events:none;overflow:hidden}
+.firework{position:absolute;width:2px;height:2px}
+.fireworkParticle{position:absolute;left:0;top:0;width:7px;height:7px;border-radius:50%;background:hsl(var(--hue),100%,65%);box-shadow:0 0 8px hsl(var(--hue),100%,70%),0 0 18px #fff;animation:fireworkBurst 1.35s ease-out forwards;animation-delay:var(--delay)}
+@keyframes fireworkBurst{0%{opacity:1;transform:translate(0,0) scale(.2)}75%{opacity:1}100%{opacity:0;transform:translate(var(--dx),var(--dy)) scale(.05)}}
+@media(max-width:560px){.forgiveButtons{width:92vw;min-height:170px}.forgiveButtons button{min-width:105px}}
+.funnyEmoji{position:fixed;z-index:40;pointer-events:none;font-size:clamp(28px,7vw,48px);filter:drop-shadow(0 7px 8px #9f3d6b55);animation:funnyPop 2.2s cubic-bezier(.2,.8,.2,1) forwards}
+@keyframes funnyPop{0%{opacity:0;transform:translateY(35px) scale(.2) rotate(-35deg)}18%{opacity:1;transform:translateY(0) scale(1.25) rotate(12deg)}55%{opacity:1;transform:translateY(-35px) scale(1) rotate(-10deg)}100%{opacity:0;transform:translateY(-130px) scale(.65) rotate(25deg)}}
+.yesSparkle{position:fixed;z-index:39;pointer-events:none;font-size:25px;animation:yesSpark 1.8s ease-out forwards}
+@keyframes yesSpark{from{opacity:0;transform:translateY(25px) scale(.3) rotate(0)}20%{opacity:1}to{opacity:0;transform:translateY(-170px) scale(1.8) rotate(180deg)}}
+@media(max-width:560px){.forgivePanel{padding:21px 14px}.videoSticker{width:130px;height:130px}}
+
+</style>
+</head>
+<body>
 <div id="transition"></div><div id="flowerRain"></div><div id="effectLayer"></div><div id="photoLayer"></div>
-<section class="page active" id="lock"><div class="panel"><div style="font-size:55px">🔐🌷</div><h1>Tanha's Little World</h1><p>What's the name of the person who made this website? 🤭❤️</p><form id="lockForm"><input id="password" type="text" placeholder="Enter name" maxlength="20" autocomplete="off" required><br><button type="submit">Enter ♡</button></form><audio id="bgMusic" loop preload="auto"></audio><div class="muted" id="lockMessage" aria-live="polite"></div></div></section>
-<section class="page" id="sorryPage"><div class="panel sorryPanel"><div class="topDecor">♡ ✨ ♡</div><div class="count" id="sorryCount">1 / 6</div><div class="mediaBox" id="mediaBox"><div class="mediaPlaceholder">🌸💗</div></div><h2 class="sorryTitle" id="sorryTitle">I Know I Hurt You</h2><p class="caption" id="caption"></p><div class="navButtons"><button class="secondary" id="sorryBack" onclick="previousSorry()">← Back</button><button id="sorryNext" onclick="nextSorry()">Next →</button></div></div></section>
-<section class="page" id="letterPage"><div class="panel" style="width:min(96vw,800px);background:#fff7fbe8"><h2>A Letter For You ♡</h2><div class="letterStage"><div class="giftBox" id="giftBox"><div class="boxLid"></div><div class="boxBase"></div></div><div class="paper" id="letterPaper"><p id="letterText"></p></div></div><div class="muted" id="letterStatus">A little letter is waiting inside…</div><button id="letterNext" style="display:none" onclick="goFlowers()">Next ♡</button></div></section>
-<section class="page" id="heartPage"><div class="panel"><div style="font-size:35px">💗✨💗</div><h2>Two Hearts, One Wish</h2><p>Tanha, tap the heart and let the little surprise begin.</p><div class="heart" onclick="startMeter()">💞</div><div class="meter"><div class="meterFill" id="meterFill"></div></div><h2 id="percent">0%</h2><div id="heartMessage" class="muted">A little loading of happiness…</div><button id="heartNext" style="display:none" onclick="showPage('boxesPage')">Next ♡</button></div></section>
-<section class="page" id="boxesPage"><div class="panel"><h2>Three Little Surprises</h2><p>Tanha, choose a box ♡</p></div><div class="boxes"><div class="choice" onclick="kissEffect()"><div class="choiceIcon">🌹💋</div><div><strong>Unlimited Kissing</strong><small>A shower of floating kiss emojis</small></div></div><div class="choice" onclick="sorryEffect()"><div class="choiceIcon">💗🥺</div><div><strong>Unlimited Sorry</strong><small>A little shower of sorry and heart emojis</small></div></div><div class="choice" onclick="openPhotos()"><div class="choiceIcon">🖼️🌷</div><div><strong>আমার কাছে পৃথিবীর সবচেয়ে মূল্যবান জিনিসগুলো হচ্ছে তোমার ছবি।</strong><small>Tap to see all 16 photos ♡</small></div></div></div><div class="panel" style="margin-top:12px"><button onclick="showPage('lock')">Start Again ↺</button></div></section>
+
+<section class="page active" id="lock">
+ <div class="panel">
+  <div style="font-size:55px">🔐🌷</div><h1>Tanha's Little World</h1>
+  <p>What's the name of the person who made this website? 🤭❤️</p>
+  <form id="lockForm"><input id="password" type="text" placeholder="Enter name" maxlength="20" autocomplete="off" required><br><button type="submit">Enter ♡</button></form>
+  <audio id="bgMusic" loop preload="auto"></audio><div class="muted" id="lockMessage" aria-live="polite"></div>
+ </div>
+</section>
+
+<section class="page" id="sorryPage">
+ <div class="panel sorryPanel">
+  <div class="topDecor">♡ ✨ ♡</div><div class="count" id="sorryCount">1 / 6</div>
+  <div class="mediaBox" id="mediaBox"><div class="mediaPlaceholder">🌸💗</div></div>
+  <h2 class="sorryTitle" id="sorryTitle">I Know I Hurt You</h2><p class="caption" id="caption"></p>
+  <div class="navButtons"><button class="secondary" id="sorryBack" onclick="previousSorry()">← Back</button><button id="sorryNext" onclick="nextSorry()">Next →</button></div>
+ </div>
+</section>
+
+<section class="page" id="letterPage">
+ <div class="panel" style="width:min(96vw,800px);background:#fff7fbe8">
+  <h2>A Letter For You ♡</h2>
+  <div class="letterStage">
+   <div class="giftBox" id="giftBox"><div class="boxLid"></div><div class="boxBase"></div></div>
+   <div class="paper" id="letterPaper"><p id="letterText"></p></div>
+  </div>
+  <div class="muted" id="letterStatus">A little letter is waiting inside…</div>
+  <button id="letterNext" style="display:none" onclick="goFlowers()">Next ♡</button>
+ </div>
+</section>
+
+<section class="page" id="heartPage">
+ <div class="panel">
+  <div style="font-size:35px">💗✨💗</div><h2>Two Hearts, One Wish</h2>
+  <p>Tanha, tap the heart and let the little surprise begin.</p>
+  <div class="heart" onclick="startMeter()">💞</div><div class="meter"><div class="meterFill" id="meterFill"></div></div>
+  <h2 id="percent">0%</h2><div id="heartMessage" class="muted">A little loading of happiness…</div>
+  <button id="heartNext" style="display:none" onclick="showPage('boxesPage')">Next ♡</button>
+ </div>
+</section>
+
+<section class="page" id="boxesPage">
+ <div class="panel"><h2>Three Little Surprises</h2><p>Tanha, choose a box ♡</p></div>
+ <div class="boxes">
+  <div class="choice" onclick="kissEffect()"><div class="choiceIcon">🌹💋</div><div><strong>Unlimited Kissing</strong><small>A shower of floating kiss emojis</small></div></div>
+  <div class="choice" onclick="sorryEffect()"><div class="choiceIcon">💗🥺</div><div><strong>Unlimited Sorry</strong><small>A little shower of sorry and heart emojis</small></div></div>
+  <div class="choice" onclick="openPhotos()"><div class="choiceIcon">🖼️🌷</div><div><strong>আমার কাছে পৃথিবীর সবচেয়ে মূল্যবান জিনিসগুলো হচ্ছে তোমার ছবি।</strong><small>Tap to see all 16 photos ♡</small></div></div>
+ </div>
+ <div class="panel" style="margin-top:12px">
+  <button onclick="showPage('forgivePage')">One Last Question ♡</button>
+  <button class="secondary" onclick="showPage('lock')">Start Again ↺</button>
+ </div>
+</section>
+
+
+<section class="page" id="forgivePage">
+ <div class="forgivePanel">
+  <div style="font-size:30px;letter-spacing:5px">💗🌷✨</div>
+  <h1 class="forgiveHeading">Have you forgiven me?</h1>
+  <div class="videoSticker" id="stickerWrap">
+   <video id="topSticker" autoplay muted loop playsinline preload="auto">
+    <source src="" type="video/mp4">
+   </video>
+  </div>
+  <p id="forgiveMessage">Please tell me... 🥺❤️</p>
+  <div class="forgiveButtons" id="forgiveButtons">
+   <button class="secondary" id="noBtn" type="button" onpointerdown="runNo(event)">No 🙈</button>
+   <button id="yesBtn" type="button" onclick="chooseYes()">Yes 💗</button>
+  </div>
+  <div id="yesVideoBox">
+   <video id="yesVideo" controls playsinline preload="metadata">
+    <source src="" type="video/mp4">
+   </video>
+   <p class="muted">A little surprise for you ♡</p>
+  </div>
+  <div id="yesMessage">
+   <div class="yesLoveLine">Awwww 🫶💗<br>Thank youuu! 🌸<br>Ummmah 😘✨</div>
+   <p>So many little happy wishes for you! 💖</p>
+   <button type="button" onclick="showPage('lock')">Next ♡</button>
+  </div>
+ </div>
+</section>
+
 <script>
 const repo='https://raw.githubusercontent.com/iam-sorry01/I-Am-Sorry-/main/';
 const mediaFiles=[
@@ -57,11 +218,17 @@ const mediaFiles=[
  'Immagini divertenti _ Gatos_ Cellulare carta da parati_ Animaletti(MP4).mp4'
 ];
 const photoFiles=[
- '1791784331670.jpg','1791784503718.jpg','1797171840650.jpg','IMG-20250929-WA0004.jpg','IMG_20250426_202252.jpg','Screenshot_20260904-230306.jpg','Snapchat-2112241817.jpg','a06bd15438fd40a4a831fb01b93f1f54.png','b7427e5cde8053ff9de56285fd575f6e.jpg','file_00000000387c820b9016eec526904c6b.webp','file_0000000082c8820bb155bd2b483b848f.webp','file_000000008db08211b7594d5096022066.webp','file_00000000b3f8820ba562bfa194295eb1.webp','file_00000000d288820b932f0550db6a6815.webp','file_00000000d968824398eeeab95c24a757.jpg','file_00000000db9082118542f0a49e3c7584.webp'
+ '1791784331670.jpg','1791784503718.jpg','1797171840650.jpg','IMG-20250929-WA0004.jpg',
+ 'IMG_20250426_202252.jpg','Screenshot_20260904-230306.jpg','Snapchat-2112241817.jpg',
+ 'a06bd15438fd40a4a831fb01b93f1f54.png','b7427e5cde8053ff9de56285fd575f6e.jpg',
+ 'file_00000000387c820b9016eec526904c6b.webp','file_0000000082c8820bb155bd2b483b848f.webp',
+ 'file_000000008db08211b7594d5096022066.webp','file_00000000b3f8820ba562bfa194295eb1.webp',
+ 'file_00000000d288820b932f0550db6a6815.webp','file_00000000d968824398eeeab95c24a757.jpg',
+ 'file_00000000db9082118542f0a49e3c7584.webp'
 ];
 const musicFile='Finding Her ❤️‍🩹🌸 Emotional love music _findingher _lovesong _emotionalsong _foryou _ra_music2_00(MP3).mp3';
 const asset=name=>repo+encodeURIComponent(name).replace(/%2F/g,'/');
-const titles=['I Know I Hurt You','You Mean Everything','I\'m Truly Sorry','A Little Peace Offering','Please Forgive Me','I Promise I\'ll Do Better'];
+const titles=['I Know I Hurt You','You Mean Everything',"I'm Truly Sorry",'A Little Peace Offering','Please Forgive Me',"I Promise I'll Do Better"];
 const texts=[
 "You know, Tanha, I never wanted my words or actions to hurt you. Maybe I have made many mistakes without realizing it, and maybe I haven't always understood your feelings. But believe me, I never meant to hurt you. If you can, please forgive my mistakes. I am truly sorry! 🥺❤️‍🩹",
 "I know that saying sorry cannot fix everything. Still, I want to say this from the bottom of my heart: Please forgive me, Tanha. Maybe there are reasons behind your anger and sadness, and perhaps I am the reason. I never want you to feel unhappy because of me. I just want to see your beautiful smile again, just like before. 🌷",
@@ -70,63 +237,152 @@ const texts=[
 "Can I tell you something, Tanha? I am not perfect. I make mistakes too. Sometimes, out of anger or without thinking, I do things that hurt you. But whenever I realize my mistakes, my heart feels heavy. I never want my actions to leave bad memories in your heart. If possible, please forgive me. 🖤",
 "In the end, Tanha, I just want to say this: I am not denying my mistakes, and I don't want to make your pain seem unimportant. I only want you to know that I am truly sorry. With all the courage in my heart, I am asking for your forgiveness today. I'm Really Sorry, Tanha! ❤️‍🩹🌷"
 ];
-const letter=`জানো Tanha, মাঝে মাঝে ভাবি, যদি বাস্তব জীবনেও সবকিছু আমাদের মনের মতো হতো, তাহলে কতই না খুশি হতাম! 🥺\nযদি একবার সব অভিমান ভুলে আগের মতো পাশাপাশি বসতে পারতাম, কত কথা যে বলতাম তোমাকে! কত ছোট ছোট স্বপ্ন ছিল আমাদের, কত কিছু ভাবতাম তোমাকে নিয়ে।\n\nইচ্ছে করত তোমার সঙ্গে কাটানো প্রতিটি মুহূর্ত একটু বেশি সময় ধরে রাখতে। তোমার হাসি দেখতে, তোমার গল্প শুনতে, আর সাধারণ দিনগুলোকে সুন্দর স্মৃতিতে পরিণত করতে।\n\nহয়তো সবকিছু আমাদের চাওয়ার মতো হয়নি, তবুও কিছু অনুভূতি আর কিছু স্মৃতি আজও মনের এক কোণে রয়ে গেছে।\n\nইশ! বাস্তব জীবনটা যদি একটু অন্যরকম হতো, তাহলে হয়তো আজ গল্পটা আরও সুন্দর হতো। ❤️‍🩹🌷`;
+
+const letter=`জানো Tanha, মাঝে মাঝে খুব ভাবি, তুমি যদি আমার হতে, তাহলে আমাদের জীবনটা কতটা সুন্দর হতে পারত! 🥺❤️
+
+তোমাকে পেলে হয়তো প্রতিদিনের ছোট ছোট মুহূর্তগুলোও আমার কাছে বিশেষ হয়ে উঠত। সকালে ঘুম থেকে উঠে তোমার একটা মেসেজ দেখেই দিনটা ভালো হয়ে যেত। সারাদিনের কত গল্প, কত হাসি, কত পাগলামি যে তোমার সঙ্গে ভাগ করে নিতাম!
+
+কখনো তোমার সঙ্গে বৃষ্টিতে হাঁটতাম, কখনো পাশাপাশি বসে আকাশ দেখতাম। তোমার পছন্দের জিনিসগুলো মনে রাখতাম, তোমার ছোট ছোট আবদারগুলো পূরণ করার চেষ্টা করতাম। তুমি মন খারাপ করলে তোমার কথা মন দিয়ে শুনতাম, আর তোমার হাসির কারণ হতে চাইতাম।
+
+আমাদের হয়তো অনেক ছোটখাটো ঝগড়া হতো, আবার কিছুক্ষণ পর সব অভিমান ভুলে গল্প শুরু হয়ে যেত। একসঙ্গে ছবি তুলতাম, ঘুরতে যেতাম, ভবিষ্যৎ নিয়ে কত স্বপ্ন সাজাতাম! হয়তো খুব বড় কিছু থাকত না আমাদের, কিন্তু একে অপরের পাশে থাকার আনন্দটাই অনেক বড় হতো।
+
+সবচেয়ে বেশি ইচ্ছে করত, তোমার সঙ্গে এমন একটা সম্পর্ক গড়ে তুলতে, যেখানে কোনো অভিনয় থাকত না, কোনো লুকোচুরি থাকত না—থাকত শুধু বিশ্বাস, সম্মান, যত্ন আর একে অপরকে বুঝতে পারার চেষ্টা।
+
+জানি না বাস্তবে কখনো এমন দিন আসত কি না, তবে কল্পনায় তোমাকে নিয়ে সাজানো এই ছোট ছোট মুহূর্তগুলো সত্যিই অনেক সুন্দর। ইশ, যদি আমাদের গল্পটা এমন হতে পারত! ❤️‍🩹🌷`;
+
 let current=0,typingTimer=null,meterStarted=false;
 const $=id=>document.getElementById(id);
-function showPage(id){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));$(id).classList.add('active');}
 $('bgMusic').src=asset(musicFile);
+
+function showPage(id){
+ document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+ $(id).classList.add('active');
+}
 function unlockTransition(done){
- const layer=$('transition');layer.innerHTML='<div class="portal"></div><div class="transitionWord">A Little Magic For You ♡</div>';
+ const layer=$('transition');
+ layer.innerHTML='<div class="portal"></div><div class="transitionWord">A Little Magic For You ♡</div>';
  const sparks=['✦','✧','♡','✨','🌸','💗','🦋','✧'];
- for(let i=0;i<46;i++){const s=document.createElement('span');s.className='spark';s.textContent=sparks[i%sparks.length];s.style.setProperty('--x',Math.random()*100+'%');s.style.setProperty('--y',45+Math.random()*55+'%');s.style.setProperty('--s',14+Math.random()*25+'px');s.style.setProperty('--d',Math.random()*.65+'s');s.style.setProperty('--dx',(Math.random()-.5)*180+'px');layer.appendChild(s);}
+ for(let i=0;i<46;i++){
+  const s=document.createElement('span');s.className='spark';s.textContent=sparks[i%sparks.length];
+  s.style.setProperty('--x',Math.random()*100+'%');s.style.setProperty('--y',45+Math.random()*55+'%');
+  s.style.setProperty('--s',14+Math.random()*25+'px');s.style.setProperty('--d',Math.random()*.65+'s');
+  s.style.setProperty('--dx',(Math.random()-.5)*180+'px');layer.appendChild(s);
+ }
  layer.classList.remove('active');void layer.offsetWidth;layer.classList.add('active');
  setTimeout(()=>{layer.classList.remove('active');layer.style.display='none';layer.innerHTML='';done();},3400);
 }
 $('lockForm').addEventListener('submit',e=>{
  e.preventDefault();
  const entered=$('password').value.trim().toLowerCase();
- const validNames=['alvi','alvee'];
- if(validNames.includes(entered)){
-  $('lockMessage').textContent='';
-  current=0;
+ if(['alvi','alvee'].includes(entered)){
+  $('lockMessage').textContent='';current=0;
   $('bgMusic').play().catch(()=>{$('lockMessage').textContent='Music চালু করতে আবার Enter চাপো ♡';});
   unlockTransition(()=>{showPage('sorryPage');renderSorry();});
  }else{$('lockMessage').textContent='Wrong name. Try again ♡';}
 });
-function renderSorry(){if(typingTimer)clearInterval(typingTimer);$('sorryCount').textContent=(current+1)+' / 6';$('sorryTitle').textContent=titles[current];$('caption').textContent='';$('sorryBack').style.visibility=current===0?'hidden':'visible';$('sorryNext').textContent=current===5?'Finish ♡':'Next →';const box=$('mediaBox');box.innerHTML='';const file=mediaFiles[current],url=asset(file);if(file.toLowerCase().endsWith('.mp4')){const v=document.createElement('video');v.src=url;v.autoplay=true;v.loop=true;v.muted=true;v.playsInline=true;v.preload='auto';v.onerror=()=>{box.innerHTML='<div class="mediaPlaceholder">💗🌷</div>';};box.appendChild(v);v.play().catch(()=>{});}else{const im=document.createElement('img');im.src=url;im.alt='Cute animated sticker';im.onerror=()=>{box.innerHTML='<div class="mediaPlaceholder">💗🌷</div>';};box.appendChild(im);}let i=0;typingTimer=setInterval(()=>{$('caption').textContent=texts[current].slice(0,++i);if(i>=texts[current].length)clearInterval(typingTimer);},19);}
-function nextSorry(){if(current<5){current++;renderSorry();}else{flowerTransition(()=>{showPage('letterPage');startLetter();});}}
-function previousSorry(){if(current>0){current--;renderSorry();}}
-function flowerTransition(done){const layer=$('transition');layer.innerHTML='';layer.style.display='block';layer.classList.remove('active');const flowers=['🌹','🌷','🌸','🌺','🌼','🪷','💐','🏵️','🌻','🥀','🌿'];for(let i=0;i<60;i++){const f=document.createElement('span');f.className='bloom';f.textContent=flowers[i%flowers.length];f.style.setProperty('--x',Math.random()*96+'%');f.style.setProperty('--y',Math.random()*92+'%');f.style.setProperty('--s',24+Math.random()*30+'px');f.style.setProperty('--d',Math.random()*.7+'s');layer.appendChild(f);}setTimeout(()=>{layer.style.display='none';done();},4400);}
-function startLetter(){const box=$('giftBox'),paper=$('letterPaper');box.classList.remove('open','slide');paper.classList.remove('show');$('letterText').textContent='';$('letterNext').style.display='none';$('letterStatus').textContent='The gift box is opening…';setTimeout(()=>box.classList.add('open'),500);setTimeout(()=>{box.classList.add('slide');paper.classList.add('show');$('letterStatus').textContent='Your letter is here ♡';typeLetter();},1700);}
-function typeLetter(){
-  const t=$('letterText');
-  // Reveal whole Bengali grapheme clusters so vowel signs/conjuncts are never split mid-animation.
-  const chars = typeof Intl !== 'undefined' && Intl.Segmenter
-    ? Array.from(new Intl.Segmenter('bn', {granularity:'grapheme'}).segment(letter), part => part.segment)
-    : Array.from(letter);
-  let i=0;
-  const timer=setInterval(()=>{
-    if(i < chars.length) t.textContent += chars[i++];
-    if(i >= chars.length){
-      clearInterval(timer);
-      $('letterNext').style.display='inline-block';
-    }
-  }, 38);
+function renderSorry(){
+ if(typingTimer)clearInterval(typingTimer);
+ $('sorryCount').textContent=(current+1)+' / 6';$('sorryTitle').textContent=titles[current];
+ $('caption').textContent='';$('sorryBack').style.visibility=current===0?'hidden':'visible';
+ $('sorryNext').textContent=current===5?'Finish ♡':'Next →';
+ const box=$('mediaBox');box.innerHTML='';const file=mediaFiles[current],url=asset(file);
+ if(file.toLowerCase().endsWith('.mp4')){
+  const v=document.createElement('video');v.src=url;v.autoplay=true;v.loop=true;v.muted=true;v.playsInline=true;v.preload='auto';
+  v.onerror=()=>{box.innerHTML='<div class="mediaPlaceholder">💗🌷</div>';};box.appendChild(v);v.play().catch(()=>{});
+ }else{
+  const im=document.createElement('img');im.src=url;im.alt='Cute animated sticker';
+  im.onerror=()=>{box.innerHTML='<div class="mediaPlaceholder">💗🌷</div>';};box.appendChild(im);
+ }
+ let i=0;
+ typingTimer=setInterval(()=>{$('caption').textContent=texts[current].slice(0,++i);if(i>=texts[current].length)clearInterval(typingTimer);},19);
 }
-function goFlowers(){const rain=$('flowerRain');rain.style.display='block';const flowerSet=['🌹','🌷','🌸','🌺','🌼','🪷','💐','🏵️','🌻','🥀','🌿','🌾','🌱'];for(let i=0;i<150;i++){const f=document.createElement('span');f.className='rainFlower';f.textContent=flowerSet[i%flowerSet.length];f.style.setProperty('--x',Math.random()*100+'%');f.style.setProperty('--s',18+Math.random()*35+'px');f.style.setProperty('--t',3+Math.random()*4+'s');f.style.animationDelay=Math.random()*1.5+'s';rain.appendChild(f);}setTimeout(()=>{rain.style.display='none';rain.innerHTML='';showPage('heartPage');},5000);}
-function startMeter(){if(meterStarted)return;meterStarted=true;$('heartMessage').textContent='Tanha, your little heart wish is loading…';$('meterFill').style.width='97%';let n=0;const t=setInterval(()=>{n++;$('percent').textContent=n+'%';if(n>=97){clearInterval(t);heartParty();$('heartMessage').textContent='97% — Sending flowers and happy wishes to Tanha!';$('heartNext').style.display='inline-block';}},28);}
+function nextSorry(){
+ if(current<5){current++;renderSorry();}
+ else{flowerTransition(()=>{showPage('letterPage');startLetter();});}
+}
+function previousSorry(){if(current>0){current--;renderSorry();}}
+function flowerTransition(done){
+ const layer=$('transition');layer.innerHTML='';layer.style.display='block';layer.classList.remove('active');
+ const flowers=['🌹','🌷','🌸','🌺','🌼','🪷','💐','🏵️','🌻','🥀','🌿'];
+ for(let i=0;i<60;i++){
+  const f=document.createElement('span');f.className='bloom';f.textContent=flowers[i%flowers.length];
+  f.style.setProperty('--x',Math.random()*96+'%');f.style.setProperty('--y',Math.random()*92+'%');
+  f.style.setProperty('--s',24+Math.random()*30+'px');f.style.setProperty('--d',Math.random()*.7+'s');layer.appendChild(f);
+ }
+ setTimeout(()=>{layer.style.display='none';done();},4400);
+}
+function startLetter(){
+ const box=$('giftBox'),paper=$('letterPaper');
+ box.classList.remove('open','slide');paper.classList.remove('show');
+ $('letterText').textContent='';$('letterNext').style.display='none';
+ $('letterStatus').textContent='The gift box is opening…';
+ setTimeout(()=>box.classList.add('open'),250);
+ setTimeout(()=>{
+  box.classList.add('slide');paper.classList.add('show');
+  $('letterStatus').textContent='Your letter is here ♡';typeLetter();
+ },850);
+}
+function typeLetter(){
+ const target=$('letterText');
+ target.textContent='';
+ $('letterNext').style.display='none';
+ if(typingTimer) clearInterval(typingTimer);
+ const beginTyping=()=>{
+  const chunks=letter.match(/\\S+\\s*/gu) || [letter];
+  let index=0;
+  typingTimer=setInterval(()=>{
+   if(index < chunks.length) target.textContent += chunks[index++];
+   if(index >= chunks.length){
+    clearInterval(typingTimer);
+    typingTimer=null;
+    $('letterNext').style.display='inline-block';
+   }
+  },115);
+ };
+ if(document.fonts && document.fonts.ready) document.fonts.ready.then(beginTyping);
+ else beginTyping();
+}
+function goFlowers(){
+ const rain=$('flowerRain');rain.style.display='block';
+ const flowerSet=['🌹','🌷','🌸','🌺','🌼','🪷','💐','🏵️','🌻','🥀','🌿','🌾','🌱'];
+ for(let i=0;i<150;i++){
+  const f=document.createElement('span');f.className='rainFlower';f.textContent=flowerSet[i%flowerSet.length];
+  f.style.setProperty('--x',Math.random()*100+'%');f.style.setProperty('--s',18+Math.random()*35+'px');
+  f.style.setProperty('--t',3+Math.random()*4+'s');f.style.animationDelay=Math.random()*1.5+'s';rain.appendChild(f);
+ }
+ setTimeout(()=>{rain.style.display='none';rain.innerHTML='';showPage('heartPage');},5000);
+}
+function startMeter(){
+ if(meterStarted)return;meterStarted=true;
+ $('heartMessage').textContent='Tanha, your little heart wish is loading…';$('meterFill').style.width='97%';
+ let n=0;const t=setInterval(()=>{
+  n++;$('percent').textContent=n+'%';
+  if(n>=97){clearInterval(t);heartParty();$('heartMessage').textContent='97% — Sending flowers and happy wishes to Tanha!';$('heartNext').style.display='inline-block';}
+ },28);
+}
 function heartParty(){burst(['💗','💖','💕','🌸','🌷','🦋','✨','🌹','💐','🎆']);}
-function burst(items){const layer=$('effectLayer');layer.innerHTML='';layer.style.display='block';for(let i=0;i<85;i++){const s=document.createElement('span');s.className='float';s.textContent=items[i%items.length];s.style.left=Math.random()*100+'vw';s.style.fontSize=20+Math.random()*32+'px';s.style.animationDuration=3+Math.random()*5+'s';layer.appendChild(s);}setTimeout(()=>{layer.innerHTML='';layer.style.display='none';},8500);}
-function kissEffect(){burst(['😘','💋','💕','💗','💖','🌹']);}function sorryEffect(){burst(['SORRY','💗','🥺','❤️‍🩹','🌷']);}
+function burst(items){
+ const layer=$('effectLayer');layer.innerHTML='';layer.style.display='block';
+ for(let i=0;i<85;i++){
+  const s=document.createElement('span');s.className='float';s.textContent=items[i%items.length];
+  s.style.left=Math.random()*100+'vw';s.style.fontSize=20+Math.random()*32+'px';
+  s.style.animationDuration=3+Math.random()*5+'s';layer.appendChild(s);
+ }
+ setTimeout(()=>{layer.innerHTML='';layer.style.display='none';},8500);
+}
+function kissEffect(){burst(['😘','💋','💕','💗','💖','🌹']);}
+function sorryEffect(){burst(['SORRY','💗','🥺','❤️‍🩹','🌷']);}
 function openPhotos(){
  const layer=$('photoLayer');layer.innerHTML='';layer.style.display='block';
- const close=document.createElement('button');close.textContent='Close ✕';close.style.cssText='position:fixed;top:15px;right:12px;z-index:3';
+ const close=document.createElement('button');close.textContent='Close ✕';
+ close.style.cssText='position:fixed;top:15px;right:12px;z-index:3';
  close.onclick=()=>{layer.style.display='none';layer.innerHTML='';};layer.appendChild(close);
  function showPhotoRound(round){
   if(layer.style.display!=='block')return;
   layer.querySelectorAll('.photo').forEach(img=>img.remove());
   photoFiles.forEach((file,i)=>{
-   const img=document.createElement('img');img.className='photo'+(round===1?' second':'');img.src=asset(file);img.alt='Memory photo '+(i+1);
+   const img=document.createElement('img');img.className='photo'+(round===1?' second':'');
+   img.src=asset(file);img.alt='Memory photo '+(i+1);
    img.style.left=(round===0?Math.random()*78:Math.random()*65)+'vw';
    img.style.top=(round===0?'auto':(12+Math.random()*55)+'vh');
    img.style.animationDelay=(i*(round===0?.22:.13))+'s';
@@ -135,8 +391,139 @@ function openPhotos(){
   });
  }
  showPhotoRound(0);
- // After the first upward photo flight, automatically replay all 16 in a new diagonal-sweep style.
  setTimeout(()=>showPhotoRound(1),11500);
 }
-setInterval(()=>{if(document.hidden)return;const el=document.createElement('span');el.className='float';el.textContent=['🌸','🌷','✨','🦋','💗','🌹'][Math.floor(Math.random()*6)];el.style.left=Math.random()*100+'vw';el.style.fontSize=16+Math.random()*20+'px';el.style.animationDuration=7+Math.random()*7+'s';document.body.appendChild(el);setTimeout(()=>el.remove(),15000);},900);
-</script></body></html>
+setInterval(()=>{
+ if(document.hidden)return;
+ const el=document.createElement('span');el.className='float';
+ el.textContent=['🌸','🌷','✨','🦋','💗','🌹'][Math.floor(Math.random()*6)];
+ el.style.left=Math.random()*100+'vw';el.style.fontSize=16+Math.random()*20+'px';
+ el.style.animationDuration=7+Math.random()*7+'s';document.body.appendChild(el);
+ setTimeout(()=>el.remove(),15000);
+},900);
+
+// Forgiveness page videos and interactions
+const firstForgiveVideo = asset('klk.mp4');
+const secondForgiveVideo = asset('Cute love(MP4).mp4');
+
+$('topSticker').querySelector('source').src = firstForgiveVideo;
+$('topSticker').load();
+
+function showFunnyEmojis(){
+ const emojis=['😂','🤣','🙈','🤪','😜','🥴','🫣','😹','🐒','🤡','💫','🦄'];
+ for(let i=0;i<14;i++){
+  const e=document.createElement('span');
+  e.className='funnyEmoji';
+  e.textContent=emojis[Math.floor(Math.random()*emojis.length)];
+  e.style.left=(3+Math.random()*90)+'vw';
+  e.style.top=(12+Math.random()*70)+'vh';
+  e.style.animationDelay=(Math.random()*.25)+'s';
+  document.body.appendChild(e);
+  setTimeout(()=>e.remove(),2600);
+ }
+}
+
+function runNo(event){
+ if(event){event.preventDefault();event.stopPropagation();}
+ const btn=$('noBtn');
+ const yes=$('yesBtn');
+ const area=$('forgiveButtons');
+ if(!btn || !yes || !area || $('yesVideoBox').style.display==='block')return;
+ // Keep No inside its own area and always clear of the Yes button.
+ btn.style.position='absolute';
+ const maxX=Math.max(0,area.clientWidth-btn.offsetWidth);
+ const maxY=Math.max(0,area.clientHeight-btn.offsetHeight);
+ const spots=[
+  [0,0],[maxX,0],[0,maxY],[maxX,maxY],
+  [Math.round(maxX*.15),0],[Math.round(maxX*.85),maxY]
+ ];
+ const yesRect=yes.getBoundingClientRect();
+ const areaRect=area.getBoundingClientRect();
+ const safe=spots.filter(([x,y])=>{
+  const left=areaRect.left+x, top=areaRect.top+y;
+  const right=left+btn.offsetWidth, bottom=top+btn.offsetHeight;
+  const gap=18;
+  return right+gap<=yesRect.left || left-gap>=yesRect.right || bottom+gap<=yesRect.top || top-gap>=yesRect.bottom;
+ });
+ const choices=safe.length?safe:spots;
+ const [x,y]=choices[Math.floor(Math.random()*choices.length)];
+ btn.style.left=x+'px';btn.style.top=y+'px';
+ showFunnyEmojis();
+}
+
+function launchFireworks(){
+ const layer=document.createElement('div');
+ layer.id='fireworksLayer';
+ document.body.appendChild(layer);
+ const centers=[[20,28],[50,20],[80,30],[34,48],[68,52],[50,38]];
+ centers.forEach(([cx,cy],index)=>{
+  const burst=document.createElement('div');burst.className='firework';
+  burst.style.left=cx+'%';burst.style.top=cy+'%';
+  for(let i=0;i<34;i++){
+   const dot=document.createElement('span');dot.className='fireworkParticle';
+   const angle=(Math.PI*2*i)/34+(Math.random()-.5)*.12;
+   const distance=45+Math.random()*75;
+   dot.style.setProperty('--dx',(Math.cos(angle)*distance)+'px');
+   dot.style.setProperty('--dy',(Math.sin(angle)*distance)+'px');
+   dot.style.setProperty('--hue',Math.floor(Math.random()*360));
+   dot.style.setProperty('--delay',(index*.16+Math.random()*.12)+'s');
+   burst.appendChild(dot);
+  }
+  layer.appendChild(burst);
+ });
+ setTimeout(()=>layer.remove(),3200);
+}
+
+let yesFireworkTimer=null;
+function chooseYes(){
+ const buttons=$('forgiveButtons');
+ if(buttons.style.display==='none')return;
+ buttons.style.display='none';
+ $('forgiveMessage').style.display='none';
+ $('stickerWrap').style.display='none';
+ const box=$('yesVideoBox');
+ const video=$('yesVideo');
+ box.style.display='block';
+ $('yesMessage').style.display='block';
+ video.querySelector('source').src=secondForgiveVideo;
+ video.load();
+ const startCelebration=()=>{
+  burst(['💗','💖','🫶','🌸','🌷','✨','🦋','💕','🎆','🎇']);
+  launchFireworks();
+  if(yesFireworkTimer) clearInterval(yesFireworkTimer);
+  yesFireworkTimer=setInterval(()=>launchFireworks(),1900);
+ };
+ video.onplay=startCelebration;
+ video.onended=()=>{
+  if(yesFireworkTimer){clearInterval(yesFireworkTimer);yesFireworkTimer=null;}
+  burst(['💗','💖','🫶','🌸','🌷','✨','🦋','💕','🎆','🎇']);
+  launchFireworks();
+ };
+ video.onerror=()=>{
+  if(yesFireworkTimer){clearInterval(yesFireworkTimer);yesFireworkTimer=null;}
+  box.insertAdjacentHTML('beforeend','<p class="muted">ভিডিওটি লোড হচ্ছে না। ফাইলের নাম ও GitHub ফোল্ডারটি দেখে নিও।</p>');
+ };
+ video.play().catch(()=>{
+  const note=document.createElement('p');
+  note.className='muted';
+  note.textContent='ভিডিও চালু করতে প্লেয়ারের Play বাটনে চাপ দাও ♡';
+  box.appendChild(note);
+ });
+}
+
+const originalShowPage = showPage;
+showPage = function(id){
+ originalShowPage(id);
+ const sticker=$('topSticker');
+ const yesVideo=$('yesVideo');
+ if(id==='forgivePage'){
+  sticker.play().catch(()=>{});
+ }else{
+  sticker.pause();
+  yesVideo.pause();
+ }
+};
+
+</script>
+</body>
+</html>
