@@ -118,6 +118,12 @@ input:focus{box-shadow:0 0 0 4px #ff91bd35;border-color:#d84e91}
 @keyframes yesSpark{from{opacity:0;transform:translateY(25px) scale(.3) rotate(0)}20%{opacity:1}to{opacity:0;transform:translateY(-170px) scale(1.8) rotate(180deg)}}
 @media(max-width:560px){.forgivePanel{padding:21px 14px}.videoSticker{width:130px;height:130px}}
 
+
+/* Added memories gallery page */
+.galleryGrid{position:relative;z-index:2;width:min(96vw,900px);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:4px 2px 20px}
+.galleryItem{width:100%;aspect-ratio:3/4;object-fit:cover;border:6px solid #fff;border-radius:12px;box-shadow:0 8px 22px #8e3a6540;opacity:0;transform:translateY(65px);animation:galleryRise .8s ease forwards}
+@keyframes galleryRise{to{opacity:1;transform:translateY(0)}}
+@media(min-width:650px){.galleryGrid{grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}}
 </style>
 
 <style id="premium-transition-and-next">\n
@@ -357,8 +363,14 @@ input:focus{box-shadow:0 0 0 4px #ff91bd35;border-color:#d84e91}
   <p>Tanha, tap the heart and let the little surprise begin.</p>
   <div class="heart" onclick="startMeter()">💞</div><div class="meter"><div class="meterFill" id="meterFill"></div></div>
   <h2 id="percent">0%</h2><div id="heartMessage" class="muted">A little loading of happiness…</div>
-  <button id="heartNext" style="display:none" onclick="showPage('boxesPage')">Next ♡</button>
+  <button id="heartNext" style="display:none" onclick="showPage('galleryPage')">Next ♡</button>
  </div>
+</section>
+
+<section class="page" id="galleryPage">
+ <div class="panel" style="margin-bottom:14px"><h2>Our Little Memories ♡</h2><p>Every little picture holds a memory. 🌸</p></div>
+ <div id="galleryGrid" class="galleryGrid"></div>
+ <div class="panel" style="margin-top:14px"><button class="secondary" onclick="showPage('heartPage')">Back</button><button onclick="showPage('boxesPage')">Next ♡</button></div>
 </section>
 
 <section class="page" id="boxesPage">
@@ -366,7 +378,6 @@ input:focus{box-shadow:0 0 0 4px #ff91bd35;border-color:#d84e91}
  <div class="boxes">
   <div class="choice" onclick="kissEffect()"><div class="choiceIcon">🌹💋</div><div><strong>Unlimited Kissing</strong><small>A shower of floating kiss emojis</small></div></div>
   <div class="choice" onclick="sorryEffect()"><div class="choiceIcon">💗🥺</div><div><strong>Unlimited Sorry</strong><small>A little shower of sorry and heart emojis</small></div></div>
-  <div class="choice" onclick="openPhotos()"><div class="choiceIcon">🖼️🌷</div><div><strong>আমার কাছে পৃথিবীর সবচেয়ে মূল্যবান জিনিসগুলো হচ্ছে তোমার ছবি।</strong><small>Tap to see all 16 photos ♡</small></div></div>
  </div>
  <div class="panel" style="margin-top:12px">
   <button class="secondary" onclick="showPage('lock')">Start Again ↺</button>
@@ -387,16 +398,64 @@ const mediaFiles=[
  'Immagini divertenti _ Gatos_ Cellulare carta da parati_ Animaletti(MP4).mp4'
 ];
 const photoFiles=[
- '1791784331670.jpg','1791784503718.jpg','1797171840650.jpg','IMG-20250929-WA0004.jpg',
- 'IMG_20250426_202252.jpg','Screenshot_20260904-230306.jpg','Snapchat-2112241817.jpg',
- 'a06bd15438fd40a4a831fb01b93f1f54.png','b7427e5cde8053ff9de56285fd575f6e.jpg',
- 'file_00000000387c820b9016eec526904c6b.webp','file_0000000082c8820bb155bd2b483b848f.webp',
- 'file_000000008db08211b7594d5096022066.webp','file_00000000b3f8820ba562bfa194295eb1.webp',
- 'file_00000000d288820b932f0550db6a6815.webp','file_00000000d968824398eeeab95c24a757.jpg',
+ '1791784331670.jpg',
+ '1791784503718.jpg',
+ '1797171840650.jpg',
+ 'Adorable White Cat Drawing _ Happy holi photo_ Calin gif_ Cute hug(GIF).gif',
+ 'IMG-20250929-WA0004.jpg',
+ 'IMG_20250426_202252.jpg',
+ 'IMG_20250721_170631.jpg',
+ 'One More Night#L013083Kookmin _ A bunny icon_ Bunny pfp aesthetic_ Cute bunny drawing(GIF).gif',
+ 'Screenshot_2025-10-13-23-43-43-008_com.gallery.player.jpg',
+ 'Screenshot_20260904-230306.jpg',
+ 'Snapchat-1023784905.jpg',
+ 'Snapchat-1047605133.jpg',
+ 'Snapchat-110676005.jpg',
+ 'Snapchat-137763141.jpg',
+ 'Snapchat-1428887681.jpg',
+ 'Snapchat-144646987.jpg',
+ 'Snapchat-1489849219.jpg',
+ 'Snapchat-1555548139.jpg',
+ 'Snapchat-1615853366.jpg',
+ 'Snapchat-176651913.jpg',
+ 'Snapchat-1873342854.jpg',
+ 'Snapchat-1946565987.jpg',
+ 'Snapchat-1947966694.jpg',
+ 'Snapchat-1967043808.jpg',
+ 'Snapchat-1969992058.jpg',
+ 'Snapchat-1974504100.jpg',
+ 'Snapchat-2092278158.jpg',
+ 'Snapchat-2108047542.jpg',
+ 'Snapchat-2112241817.jpg',
+ 'Snapchat-349684752.jpg',
+ 'Snapchat-425075439.jpg',
+ 'Snapchat-4677658.jpg',
+ 'Snapchat-515447133.jpg',
+ 'Snapchat-597822326.jpg',
+ 'Snapchat-690215865.jpg',
+ 'Snapchat-766284401.jpg',
+ 'Snapchat-806408827.jpg',
+ 'Snapchat-816219849.jpg',
+ 'Snapchat-900372525.jpg',
+ 'Snapchat-933134657.jpg',
+ 'Snapchat-982992362.jpg',
+ 'a06bd15438fd40a4a831fb01b93f1f54.png',
+ 'b7427e5cde8053ff9de56285fd575f6e.jpg',
+ 'file_00000000387c820b9016eec526904c6b.webp',
+ 'file_0000000082c8820bb155bd2b483b848f.webp',
+ 'file_000000008db08211b7594d5096022066.webp',
+ 'file_00000000b3f8820ba562bfa194295eb1.webp',
+ 'file_00000000d288820b932f0550db6a6815.webp',
+ 'file_00000000d968824398eeeab95c24a757.jpg',
  'file_00000000db9082118542f0a49e3c7584.webp'
 ];
 const musicFile='Finding Her ❤️‍🩹🌸 Emotional love music _findingher _lovesong _emotionalsong _foryou _ra_music2_00(MP3).mp3';
 const asset=name=>repo+encodeURIComponent(name).replace(/%2F/g,'/');
+function buildGallery(){
+ const grid=$('galleryGrid');if(!grid||grid.dataset.ready==='1')return;grid.dataset.ready='1';
+ photoFiles.forEach((file,i)=>{const img=document.createElement('img');img.className='galleryItem';img.src=asset(file);img.alt='Memory photo '+(i+1);img.loading='lazy';img.style.animationDelay=(Math.min(i,18)*.07)+'s';img.onerror=()=>img.remove();grid.appendChild(img);});
+}
+
 const titles=['I Know I Hurt You','You Mean Everything',"I'm Truly Sorry",'A Little Peace Offering','Please Forgive Me',"I Promise I'll Do Better"];
 const texts=[
 "You know, Tanha, I never wanted my words or actions to hurt you. Maybe I have made many mistakes without realizing it, and maybe I haven't always understood your feelings. But believe me, I never meant to hurt you. If you can, please forgive my mistakes. I am truly sorry! 🥺❤️‍🩹",
@@ -427,6 +486,7 @@ $('bgMusic').src=asset(musicFile);
 function showPage(id){
  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
  $(id).classList.add('active');
+ if(id==='galleryPage')buildGallery();
 }
 function unlockTransition(done){
  const layer=$('transition');
