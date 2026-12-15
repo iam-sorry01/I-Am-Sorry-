@@ -119,16 +119,23 @@ input:focus{box-shadow:0 0 0 4px #ff91bd35;border-color:#d84e91}
 @media(max-width:560px){.forgivePanel{padding:21px 14px}.videoSticker{width:130px;height:130px}}
 
 
-/* Added memories gallery page */
-#galleryPage{display:none;overflow-x:hidden;overflow-y:visible;align-items:center;justify-content:flex-start}
-#galleryPage.active{display:flex;min-height:100vh}
-
-.galleryGrid{position:relative;z-index:2;width:min(96vw,900px);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:4px 2px 20px}
-.galleryCard{width:100%;opacity:0;transform:translateY(70px);animation:galleryRise .9s ease forwards}
-.galleryItem{display:block;width:100%;aspect-ratio:3/4;object-fit:cover;border:6px solid #fff;border-radius:12px;box-shadow:0 8px 22px #8e3a6540;animation:galleryBob 2.8s ease-in-out infinite alternate}
-@keyframes galleryRise{to{opacity:1;transform:translateY(0)}}
-@keyframes galleryBob{from{transform:translateY(0) rotate(-1deg)}to{transform:translateY(-13px) rotate(1deg)}}
-@media(min-width:650px){.galleryGrid{grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}}
+/* Floating memories gallery */
+#galleryPage{display:none;position:relative;overflow:hidden;min-height:100vh;height:100vh;align-items:stretch;justify-content:center;padding:0!important}
+#galleryPage.active{display:flex}
+#galleryPage>.panel:first-child{position:absolute;top:12px;left:50%;transform:translateX(-50%);width:min(92vw,440px);z-index:5;margin:0!important;padding:12px 16px;background:#ffffffd9}
+#galleryPage>.panel:first-child h2{margin:2px 0 4px;font-size:clamp(20px,5vw,28px)}
+#galleryPage>.panel:first-child p{margin:0;font-size:13px}
+#galleryGrid{position:absolute;inset:0;width:100%;height:100%;overflow:hidden;display:block;padding:0;margin:0;z-index:2;pointer-events:none}
+.floatingMemory{position:absolute;bottom:-150px;width:clamp(64px,19vw,118px);height:clamp(82px,25vw,150px);padding:4px;background:#fff;border-radius:12px;box-shadow:0 8px 24px #8e3a6570;object-fit:cover;opacity:0;will-change:transform,opacity;animation:memoryFloat var(--duration) linear var(--delay) infinite}
+@keyframes memoryFloat{
+  0%{opacity:0;transform:translate3d(0,0,0) scale(.22) rotate(var(--rot))}
+  10%{opacity:1;transform:translate3d(var(--drift),-12vh,0) scale(.72) rotate(calc(var(--rot)*-.4))}
+  28%{opacity:1;transform:translate3d(calc(var(--drift)*-.35),-35vh,0) scale(1.08) rotate(var(--rot))}
+  72%{opacity:.95;transform:translate3d(var(--drift),-88vh,0) scale(.92) rotate(calc(var(--rot)*-.5))}
+  100%{opacity:0;transform:translate3d(calc(var(--drift)*-.6),-125vh,0) scale(.62) rotate(var(--rot))}
+}
+#galleryPage>.panel:last-child{position:absolute;bottom:12px;left:50%;transform:translateX(-50%);width:min(92vw,440px);z-index:6;margin:0!important;padding:10px;background:#ffffffdf}
+#galleryPage>.panel:last-child button{margin:3px}
 </style>
 
 <style id="premium-transition-and-next">\n
@@ -457,14 +464,23 @@ const photoFiles=[
 const musicFile='Finding Her ❤️‍🩹🌸 Emotional love music _findingher _lovesong _emotionalsong _foryou _ra_music2_00(MP3).mp3';
 const asset=name=>repo+encodeURIComponent(name).replace(/%2F/g,'/');
 function buildGallery(){
- const grid=$('galleryGrid');if(!grid||grid.dataset.ready==='1')return;grid.dataset.ready='1';
+ const grid=$('galleryGrid');
+ if(!grid||grid.dataset.ready==='1')return;
+ grid.dataset.ready='1';
+ const lanes=[7,22,37,52,67,82,94];
  photoFiles.forEach((file,i)=>{
-  const card=document.createElement('div');card.className='galleryCard';
-  card.style.animationDelay=(Math.min(i,24)*.09)+'s';
-  const img=document.createElement('img');img.className='galleryItem';
-  img.src=asset(file);img.alt='Memory photo '+(i+1);img.loading='lazy';
-  img.style.animationDelay=(i%5*.18)+'s';
-  img.onerror=()=>card.remove();card.appendChild(img);grid.appendChild(card);
+  const img=document.createElement('img');
+  img.className='floatingMemory';
+  img.src=asset(file);
+  img.alt='Memory photo '+(i+1);
+  img.loading='eager';
+  img.style.left=lanes[i%lanes.length]+'%';
+  img.style.setProperty('--delay',(-((i%10)*.82))+'s');
+  img.style.setProperty('--duration',(8.5+(i%5)*1.15)+'s');
+  img.style.setProperty('--drift',((i%2===0?1:-1)*(12+(i%4)*7))+'px');
+  img.style.setProperty('--rot',((i%2===0?1:-1)*(4+(i%5)*2))+'deg');
+  img.onerror=()=>img.remove();
+  grid.appendChild(img);
  });
 }
 
