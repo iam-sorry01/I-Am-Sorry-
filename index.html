@@ -255,6 +255,40 @@ input:focus{box-shadow:0 0 0 4px #ff91bd35;border-color:#d84e91}
 #yesVideo{controls:none!important;pointer-events:none!important}
 </style>
 
+
+<style id="letter-center-and-smooth-scroll-fix">
+/* Center the opened letter; let the page grow naturally for long text. */
+#letterPage.active{
+  min-height:100dvh!important;height:auto!important;max-height:none!important;
+  align-items:center!important;justify-content:center!important;
+  padding:18px 7px 30px!important;overflow:visible!important;
+}
+#letterPage>.panel{
+  width:min(96vw,820px)!important;height:auto!important;
+  min-height:0!important;max-height:none!important;
+  margin:auto!important;overflow:visible!important;
+}
+#letterPage .letterStage.reveal{
+  justify-content:center!important;align-items:center!important;
+}
+/* Once the gift opens, put the letter in the middle of the panel. */
+#letterPage .letterStage.reveal .giftBox{
+  display:none!important;
+}
+#letterPage .letterStage.reveal .paper{
+  width:100%!important;flex:1 1 100%!important;
+  max-width:100%!important;margin:0 auto!important;
+}
+#letterPage .letterStage .paper p{
+  min-height:0!important;height:auto!important;
+}
+@media(max-width:560px){
+  #letterPage.active{padding:12px 6px 24px!important}
+  #letterPage>.panel{width:96vw!important}
+  #letterPage .letterStage.reveal .paper{padding:12px 10px!important}
+}
+</style>
+
 </head>
 <body>
 <div id="transition"></div><div id="flowerRain"></div><div id="effectLayer"></div><div id="photoLayer"></div>
@@ -300,7 +334,7 @@ input:focus{box-shadow:0 0 0 4px #ff91bd35;border-color:#d84e91}
   </div>
   <p id="forgiveMessage">Please tell me... 🥺❤️</p>
   <div class="forgiveButtons" id="forgiveButtons">
-   <button class="secondary" id="noBtn" type="button" onpointerdown="runNo(event)">No 🙈</button>
+   <button class="secondary" id="noBtn" type="button" onpointerdown="runNo(event)" onclick="blockNoClick(event)">No 🙈</button>
    <button id="yesBtn" type="button" onclick="chooseYes(event)">Yes 💗</button>
   </div>
   <div id="yesVideoBox">
@@ -386,6 +420,7 @@ const letter=`জানো Tanha, মাঝে মাঝে খুব ভাব�
 জানি না বাস্তবে কখনো এমন দিন আসত কি না, তবে কল্পনায় তোমাকে নিয়ে সাজানো এই ছোট ছোট মুহূর্তগুলো সত্যিই অনেক সুন্দর। ইশ, যদি আমাদের গল্পটা এমন হতে পারত! ❤️‍🩹🌷`;
 
 let current=0,typingTimer=null,meterStarted=false;
+let noTapGuardUntil=0;
 const $=id=>document.getElementById(id);
 $('bgMusic').src=asset(musicFile);
 
@@ -444,7 +479,7 @@ function flowerTransition(done){
   f.style.setProperty('--x',Math.random()*96+'%');f.style.setProperty('--y',Math.random()*92+'%');
   f.style.setProperty('--s',24+Math.random()*30+'px');f.style.setProperty('--d',Math.random()*.7+'s');layer.appendChild(f);
  }
- setTimeout(()=>{layer.style.display='none';done();},4400);
+ setTimeout(()=>{layer.style.display='none';done();},2200);
 }
 let letterSequenceStarted=false;
 let letterSequenceTimers=[];
@@ -478,15 +513,15 @@ function typeLetter(){
  target.replaceChildren();
  $('letterNext').style.display='none';
  const tokens=letter.match(/\s+|[^\s]+/gu)||[letter];
- let i=0;
+ let i=0,wordsShown=0;
  if(typingTimer){clearTimeout(typingTimer);typingTimer=null;}
  function showNext(){
   if(i>=tokens.length){
    typingTimer=setTimeout(()=>{
     typingTimer=null;
     $('letterNext').style.display='inline-block';
-    $('letterNext').scrollIntoView({behavior:'smooth',block:'end'});
-   },350);
+    $('letterNext').scrollIntoView({behavior:'smooth',block:'nearest'});
+   },250);
    return;
   }
   const token=tokens[i++];
@@ -497,9 +532,16 @@ function typeLetter(){
    span.className='letterWord';
    span.textContent=token;
    target.appendChild(span);
-   window.scrollTo({top:document.documentElement.scrollHeight,behavior:'smooth'});
+   wordsShown++;
+   // Scroll only when the growing letter reaches the lower screen edge.
+   if(wordsShown%4===0){
+    const rect=span.getBoundingClientRect();
+    if(rect.bottom>window.innerHeight-75){
+     window.scrollTo({top:window.scrollY+rect.bottom-window.innerHeight+95,behavior:'auto'});
+    }
+   }
   }
-  typingTimer=setTimeout(showNext,/^\s+$/u.test(token)?15:115);
+  typingTimer=setTimeout(showNext,/^\s+$/u.test(token)?12:82);
  }
  showNext();
 }
@@ -540,12 +582,15 @@ function premiumFlowerTransition(done){
  }
  void layer.offsetWidth;
  layer.classList.add('premium-active');
+ layer.style.animationDuration='1.8s';
+ layer.querySelectorAll('.premium-flower').forEach(el=>el.style.animationDuration='1.55s');
+ layer.querySelectorAll('.premium-particle').forEach(el=>el.style.animationDuration='1.35s');
  setTimeout(()=>{
   layer.classList.remove('premium-active');
   layer.style.display='none';
   layer.innerHTML='';
   done();
- },3800);
+ },1800);
 }
 function letterToForgive(){
  premiumFlowerTransition(()=>showPage('forgivePage'));
@@ -635,9 +680,27 @@ function showFunnyEmojis(){
  }
 }
 
+function blockNoClick(event){
+ event.preventDefault();
+ event.stopPropagation();
+ if(event.stopImmediatePropagation)event.stopImmediatePropagation();
+ return false;
+}
+
+// A touch that starts on No must never become a synthetic click on Yes.
+document.addEventListener('click',function(event){
+ if(Date.now()<noTapGuardUntil && event.target && event.target.closest && event.target.closest('#yesBtn')){
+  event.preventDefault();
+  event.stopPropagation();
+  if(event.stopImmediatePropagation)event.stopImmediatePropagation();
+ }
+},true);
+
 function runNo(event){
+ noTapGuardUntil=Date.now()+1000;
  if(event){
   event.preventDefault();event.stopPropagation();
+  if(event.stopImmediatePropagation)event.stopImmediatePropagation();
   // Keep the touch/click captured by No even after the button jumps away.
   if(event.pointerId!==undefined && event.currentTarget && event.currentTarget.setPointerCapture){
    try{event.currentTarget.setPointerCapture(event.pointerId);}catch(e){}
@@ -694,6 +757,7 @@ function launchFireworks(){
 }
 
 function chooseYes(event){
+ if(Date.now()<noTapGuardUntil)return;
  // Only the actual Yes button may start the video.
  if(!event || !event.currentTarget || event.currentTarget.id!=='yesBtn')return;
  const buttons=$('forgiveButtons');
