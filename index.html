@@ -807,6 +807,76 @@ showPage = function(id){
  }
 };
 
+
+// Keep the screen awake while this website is visible.
+let websiteWakeLock = null;
+
+async function requestWebsiteWakeLock() {
+  if (!('wakeLock' in navigator) || document.visibilityState !== 'visible') return;
+
+  try {
+    if (websiteWakeLock && !websiteWakeLock.released) return;
+    websiteWakeLock = await navigator.wakeLock.request('screen');
+    websiteWakeLock.addEventListener('release', () => {
+      websiteWakeLock = null;
+    });
+  } catch (error) {
+    // The browser or device may deny Wake Lock; the website still works normally.
+    websiteWakeLock = null;
+  }
+}
+
+document.addEventListener('visibilitychange', () => {
+  if (document.visibilityState === 'visible') {
+    requestWebsiteWakeLock();
+  } else if (websiteWakeLock) {
+    websiteWakeLock.release().catch(() => {});
+    websiteWakeLock = null;
+  }
+});
+
+window.addEventListener('pageshow', requestWebsiteWakeLock);
+requestWebsiteWakeLock();
+
+
+// Keep the phone screen awake on every page of this website.
+let siteWakeLock = null;
+
+async function requestSiteWakeLock() {
+  if (!("wakeLock" in navigator) || document.visibilityState !== "visible") return;
+
+  try {
+    if (siteWakeLock && !siteWakeLock.released) return;
+    siteWakeLock = await navigator.wakeLock.request("screen");
+    siteWakeLock.addEventListener("release", () => {
+      siteWakeLock = null;
+    });
+  } catch (error) {
+    // The browser or device may temporarily refuse the wake lock.
+    siteWakeLock = null;
+  }
+}
+
+// Request it as soon as the website loads.
+requestSiteWakeLock();
+
+// Re-acquire it when the visitor returns to the website.
+document.addEventListener("visibilitychange", () => {
+  if (document.visibilityState === "visible") {
+    requestSiteWakeLock();
+  }
+});
+
+window.addEventListener("focus", requestSiteWakeLock);
+
+// Some browsers release the lock after navigation-like page changes;
+// ask again whenever a page in this single-page website is shown.
+const wakeLockOriginalShowPage = showPage;
+showPage = function(id) {
+  wakeLockOriginalShowPage(id);
+  requestSiteWakeLock();
+};
+
 </script>
 </body>
 </html>
