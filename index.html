@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tanha's Little World ♡</title>
+<style>
+*{box-sizing:border-box}
+:root{--pink:#ff75ad;--rose:#c83e7b;--ink:#74304f}
+body{margin:0;font-family:Georgia,serif;color:var(--ink);background:#ffe8f2;overflow-x:hidden}
+.page{display:none;min-height:100vh;position:relative;overflow:hidden;padding:24px 14px 40px;align-items:center;justify-content:center;text-align:center;background:radial-gradient(circle at 15% 20%,#fff 0 2px,transparent 3px),radial-gradient(circle at 80% 30%,#fff9 0 3px,transparent 4px),linear-gradient(135deg,#ffd5e7,#fff4fa 48%,#ffc8df)}
+.page.active{display:flex;flex-direction:column}
+.page:before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 100%,#ff8cbd55,transparent 60%);animation:glow 5s ease-in-out infinite alternate}
+@keyframes glow{to{filter:hue-rotate(22deg);opacity:.6}}
+.panel{position:relative;z-index:2;width:min(94vw,520px);padding:22px 18px;background:#ffffffeb;border:1px solid #fff;border-radius:25px;box-shadow:0 15px 45px #a83d7040}
+h1,h2{font-weight:normal;margin:8px 0 14px;color:#b43d77}
+p{line-height:1.75;font-size:17px;white-space:pre-wrap;margin:12px 0}
+button{border:0;border-radius:30px;padding:12px 24px;margin:8px 5px;background:linear-gradient(135deg,#ff91bd,#d84e91);color:white;font-size:16px;box-shadow:0 6px 18px #d84e9160;cursor:pointer}
+button:disabled{opacity:.45}
+input[type=password]{border:1px solid #ed9fc2;border-radius:12px;padding:13px;font-size:18px;text-align:center;width:170px}
+.muted{font-size:13px;color:#a76c89}
+.upload{display:inline-block;border:1px dashed #d77ba4;background:#fff4f9;color:#9f3e70;border-radius:14px;padding:8px 10px;font-size:12px;margin:5px}
+.upload input{max-width:170px;font-size:11px}
+.mediaBox{height:112px;width:112px;margin:8px auto 12px;border-radius:17px;background:linear-gradient(135deg,#ffe0ed,#fff8fc);border:1px solid #f6bfd5;display:flex;align-items:center;justify-content:center;overflow:hidden;box-shadow:inset 0 0 25px #f7a9ca55}
+.mediaBox video,.mediaBox img{width:100%;height:100%;object-fit:contain}
+.mediaPlaceholder{font-size:35px;opacity:.8}
+.caption{min-height:110px}
+.float{position:fixed;z-index:8;bottom:-55px;pointer-events:none;animation:floatUp linear forwards;filter:drop-shadow(0 3px 5px #c34d8260)}
+@keyframes floatUp{to{transform:translateY(-120vh) rotate(360deg) scale(1.5);opacity:0}}
+#transition{display:none;position:fixed;inset:0;z-index:30;background:#fff0f7;overflow:hidden;pointer-events:none}
+.bloom{position:absolute;left:var(--x);top:var(--y);font-size:var(--s);opacity:0;transform:scale(.05);animation:bloom 3.5s ease-in-out forwards;animation-delay:var(--d)}
+@keyframes bloom{0%{opacity:0;transform:scale(.05) rotate(-30deg)}25%{opacity:1;transform:scale(1.2) rotate(20deg)}68%{opacity:1;transform:scale(4.5) rotate(90deg)}100%{opacity:0;transform:scale(8) rotate(160deg)}}
+#flowerRain{position:fixed;inset:0;z-index:10;display:none;overflow:hidden;pointer-events:none;background:linear-gradient(#ffe4f0aa,#fff2f8aa)}
+.rainFlower{position:absolute;top:-70px;left:var(--x);font-size:var(--s);animation:fall var(--t) linear forwards;filter:drop-shadow(0 5px 6px #b84e8050)}
+@keyframes fall{to{transform:translateY(115vh) rotate(700deg) scale(1.35);opacity:.2}}
+.letterStage{width:min(95vw,760px);display:flex;align-items:center;justify-content:center;gap:14px;position:relative;z-index:2;min-height:390px}
+.giftBox{width:42%;height:230px;position:relative;flex-shrink:0;transition:transform 1.5s ease,opacity 1s ease}
+.boxBase{position:absolute;bottom:0;left:4%;width:92%;height:155px;background:linear-gradient(135deg,#f49ac0,#c94d85);border:3px solid #fbd2e2;border-radius:10px 10px 20px 20px;box-shadow:0 15px 25px #8c3d6545}
+.boxBase:after{content:"";position:absolute;left:42%;height:100%;width:16%;background:#ffe2a7}
+.boxLid{position:absolute;top:35px;left:0;width:100%;height:55px;background:linear-gradient(135deg,#ffc5da,#df6c9d);border:3px solid #ffe0eb;border-radius:10px;transform-origin:left bottom;transition:transform 1.1s ease;z-index:3}
+.boxLid:after{content:"🎀";position:absolute;left:42%;top:-27px;font-size:38px}
+.giftBox.open .boxLid{transform:translate(-20px,-90px) rotate(-22deg)}
+.giftBox.slide{transform:translateX(-8vw);opacity:.95}
+.paper{width:55%;min-height:280px;padding:20px 16px;background:#fffdf7;border:1px solid #ead8c9;box-shadow:0 12px 30px #87456330;transform:translateY(80px) scale(.75);opacity:0;transition:all 1.5s ease;text-align:left;z-index:4}
+.paper.show{transform:translateY(0) scale(1);opacity:1}
+.paper p{font-size:14px;line-height:1.7;margin:0}
+.heart{font-size:70px;display:inline-block;cursor:pointer;filter:drop-shadow(0 5px 12px #e84c8b70);animation:pulse 1.1s infinite}
+@keyframes pulse{50%{transform:scale(1.18)}}
+.meter{height:18px;border-radius:20px;background:#f8d5e4;overflow:hidden;margin:15px 0}
+.meterFill{height:100%;width:0;background:linear-gradient(90deg,#ff8ab8,#d83e83);transition:width 2.7s ease}
+.boxes{width:min(94vw,600px);display:grid;gap:16px;position:relative;z-index:2}
+.choice{display:flex;align-items:center;gap:16px;text-align:left;padding:17px;background:#fffafde8;border:1px solid #fff;border-radius:22px;box-shadow:0 9px 25px #a83d7040;cursor:pointer}
+.choiceIcon{width:76px;height:76px;display:grid;place-items:center;border-radius:18px;background:linear-gradient(135deg,#ffd2e4,#fff);font-size:40px;box-shadow:inset 0 0 15px #e57da744}
+.choice strong{font-size:18px;color:#a52e69}
+.choice small{display:block;color:#9d6c83;margin-top:5px}
+#photoLayer{position:fixed;inset:0;z-index:25;display:none;overflow:hidden;background:#ffeaf3ed}
+.photo{position:absolute;width:115px;height:145px;object-fit:cover;border:7px solid white;border-bottom-width:18px;border-radius:5px;box-shadow:0 8px 25px #8e3a6540;animation:photoRise 6s ease-in-out forwards}
+@keyframes photoRise{0%{transform:translateY(110vh) scale(.25) rotate(-15deg);opacity:0}25%{opacity:1}75%{transform:translateY(25vh) scale(1.15) rotate(8deg);opacity:1}100%{transform:translateY(-35vh) scale(1.6) rotate(-8deg);opacity:0}}
+#effectLayer{position:fixed;inset:0;z-index:22;pointer-events:none;overflow:hidden;display:none}
+.musicControl{display:block;margin:10px auto 0;max-width:220px;font-size:12px}
+.musicControl input{max-width:180px;font-size:11px}
+@media(max-width:560px){.letterStage{gap:8px;min-height:350px}.giftBox{width:38%;height:190px}.boxBase{height:125px}.paper{width:60%;padding:14px 11px;min-height:250px}.paper p{font-size:12px}.panel{padding:20px 15px}}
+</style>
+</head>
+<body>
+<div id="transition"></div><div id="flowerRain"></div><div id="effectLayer"></div><div id="photoLayer"></div>
+
+<section class="page active" id="lock">
+ <div class="panel">
+  <div style="font-size:55px">🔐🌷</div><h1>Tanha's Little World</h1>
+  <p>Enter the password to open your surprise ♡</p>
+  <form id="lockForm"><input id="password" type="password" placeholder="Password" maxlength="12" required><br><button type="submit">Enter ♡</button></form>
+  <label class="upload musicControl">Add Music — alvee.music.mp3
+   <input id="musicInput" type="file" accept="audio/*" onchange="loadMusic(this)">
+  </label>
+  <audio id="bgMusic" loop></audio>
+  <div class="muted" id="lockMessage">Password: 2009</div>
+ </div>
+</section>
+
+<section class="page" id="sorryPage">
+ <div class="panel">
+  <div style="font-size:30px">✨🌷🦋</div>
+  <div class="muted" id="sorryCount">1 / 6</div>
+  <div class="mediaBox" id="mediaBox"><div class="mediaPlaceholder">🌸💗</div></div>
+  <label class="upload" id="stickerLabel">Add sticker/video — alveest1.mp4
+   <input id="stickerInput" type="file" accept="video/*,image/*" onchange="loadMedia(this)">
+  </label>
+  <p class="caption" id="caption"></p>
+  <button id="sorryNext" onclick="nextSorry()">Next ♡</button>
+ </div>
+</section>
+
+<section class="page" id="letterPage">
+ <div class="panel" style="width:min(96vw,800px);background:#fff7fbe8">
+  <h2>A Letter For You ♡</h2>
+  <div class="letterStage">
+   <div class="giftBox" id="giftBox"><div class="boxLid"></div><div class="boxBase"></div></div>
+   <div class="paper" id="letterPaper"><p id="letterText"></p></div>
+  </div>
+  <div class="muted" id="letterStatus">A little letter is waiting inside…</div>
+  <button id="letterNext" style="display:none" onclick="goFlowers()">Next ♡</button>
+ </div>
+</section>
+
+<section class="page" id="heartPage">
+ <div class="panel">
+  <div style="font-size:35px">💗✨💗</div>
+  <h2>Two Hearts, One Wish</h2>
+  <p>Tanha, tap the heart and let the little surprise begin.</p>
+  <div class="heart" onclick="startMeter()">💞</div>
+  <div class="meter"><div class="meterFill" id="meterFill"></div></div>
+  <h2 id="percent">0%</h2>
+  <div id="heartMessage" class="muted">A little loading of happiness…</div>
+  <button id="heartNext" style="display:none" onclick="showPage('boxesPage')">Next ♡</button>
+ </div>
+</section>
+
+<section class="page" id="boxesPage">
+ <div class="panel"><h2>Three Little Surprises</h2><p>Tanha, choose a box ♡</p></div>
+ <div class="boxes">
+  <div class="choice" onclick="kissEffect()"><div class="choiceIcon">🌹💋</div><div><strong>Unlimited Kissing</strong><small>A shower of floating kiss emojis</small></div></div>
+  <div class="choice" onclick="sorryEffect()"><div class="choiceIcon">💗🥺</div><div><strong>Unlimited Sorry</strong><small>Add your own cute sorry video or image</small><label class="upload" onclick="event.stopPropagation()">Choose video/image <input type="file" accept="video/*,image/*" onchange="loadSorryMedia(this)"></label></div></div>
+  <div class="choice" onclick="openPhotos()"><div class="choiceIcon">🖼️🌷</div><div><strong>আমার কাছে পৃথিবীর সবচেয়ে মূল্যবান জিনিসগুলো হচ্ছে তোমার ছবি।</strong><small>Tap the box to choose up to 25 photos</small></div></div>
+ </div>
+ <div class="panel" style="margin-top:12px"><button onclick="showPage('lock')">Start Again ↺</button></div>
+</section>
+
+<div style="display:none"><input id="photoInput" type="file" accept="image/*" multiple onchange="showPhotos(this)"></div>
+<script>
+const texts=[
+"You know, Tanha, I never wanted my words or actions to hurt you. Maybe I have made many mistakes without realizing it, and maybe I haven't always understood your feelings. But believe me, I never meant to hurt you. If you can, please forgive my mistakes. I am truly sorry! 🥺❤️‍🩹",
+"I know that saying sorry cannot fix everything. Still, I want to say this from the bottom of my heart: Please forgive me, Tanha. Maybe there are reasons behind your anger and sadness, and perhaps I am the reason. I never want you to feel unhappy because of me. I just want to see your beautiful smile again, just like before. 🌷",
+"Tanha, maybe I haven't always understood you the way I should have. Sometimes I said things that hurt your feelings. Later, I realized that I shouldn't have said those words. Believe me, I never wanted to make you sad. Please forgive my mistakes. I truly want to learn from them and become better. ❤️",
+"I don't ask for much from you, Tanha. I just hope that one day, the pain I caused you will slowly fade away. I know you have every right to be upset with me. Still, I am sincerely asking for your forgiveness. Maybe I cannot always express my feelings properly, but my apology is genuine. 🥹",
+"Can I tell you something, Tanha? I am not perfect. I make mistakes too. Sometimes, out of anger or without thinking, I do things that hurt you. But whenever I realize my mistakes, my heart feels heavy. I never want my actions to leave bad memories in your heart. If possible, please forgive me. 🖤",
+"In the end, Tanha, I just want to say this: I am not denying my mistakes, and I don't want to make your pain seem unimportant. I only want you to know that I am truly sorry. With all the courage in my heart, I am asking for your forgiveness today. I'm Really Sorry, Tanha! ❤️‍🩹🌷"
+];
+const letter=`জানো Tanha, মাঝে মাঝে ভাবি, যদি বাস্তব জীবনেও সবকিছু আমাদের মনের মতো হতো, তাহলে কতই না খুশি হতাম! 🥺
+
+যদি একবার সব অভিমান ভুলে আগের মতো পাশাপাশি বসতে পারতাম, কত কথা যে বলতাম তোমাকে! কত ছোট ছোট স্বপ্ন ছিল আমাদের, কত কিছু ভাবতাম তোমাকে নিয়ে।
+
+ইচ্ছে করত তোমার সঙ্গে কাটানো প্রতিটি মুহূর্ত একটু বেশি সময় ধরে রাখতে। তোমার হাসি দেখতে, তোমার গল্প শুনতে, আর সাধারণ দিনগুলোকে সুন্দর স্মৃতিতে পরিণত করতে।
+
+হয়তো সবকিছু আমাদের চাওয়ার মতো হয়নি, তবুও কিছু অনুভূতি আর কিছু স্মৃতি আজও মনের এক কোণে রয়ে গেছে।
+
+ইশ! বাস্তব জীবনটা যদি একটু অন্যরকম হতো, তাহলে হয়তো আজ গল্পটা আরও সুন্দর হতো। ❤️‍🩹🌷`;
+let current=0,typingTimer=null,meterStarted=false,stickerUrls={},photoUrls=[];
+const $=id=>document.getElementById(id);
+function showPage(id){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));$(id).classList.add('active');}
+function loadMusic(input){const file=input.files[0];if(!file)return;const audio=$('bgMusic');audio.src=URL.createObjectURL(file);audio.load();$('lockMessage').textContent='Music added: '+file.name;}
+$('lockForm').addEventListener('submit',e=>{e.preventDefault();if($('password').value.trim()==='2009'){current=0;showPage('sorryPage');renderSorry();const music=$('bgMusic');if(music.src)music.play().catch(()=>{});}else{$('lockMessage').textContent='Wrong password. Try 2009.';}});
+function renderSorry(){
+ $('sorryCount').textContent=(current+1)+' / 6';$('caption').textContent='';$('sorryNext').style.display='none';
+ $('stickerLabel').firstChild.textContent='Add sticker/video — alveest'+(current+1)+'.mp4 ';
+ const box=$('mediaBox');box.innerHTML='<div class="mediaPlaceholder">🌸💗</div>';
+ if(stickerUrls[current]){showMediaInBox(stickerUrls[current].url,stickerUrls[current].type);}
+ if(typingTimer)clearInterval(typingTimer);let i=0;
+ typingTimer=setInterval(()=>{$('caption').textContent=texts[current].slice(0,++i);if(i>=texts[current].length){clearInterval(typingTimer);$('sorryNext').style.display='inline-block';}},24);
+}
+function showMediaInBox(url,type){const box=$('mediaBox');box.innerHTML='';if(type.startsWith('video/')){const v=document.createElement('video');v.src=url;v.autoplay=true;v.loop=true;v.muted=true;v.playsInline=true;box.appendChild(v);v.play().catch(()=>{});}else{const im=document.createElement('img');im.src=url;box.appendChild(im);}}
+function loadMedia(input){const file=input.files[0];if(!file)return;const old=stickerUrls[current];if(old)URL.revokeObjectURL(old.url);const url=URL.createObjectURL(file);stickerUrls[current]={url,type:file.type};showMediaInBox(url,file.type);}
+function nextSorry(){if(current<5){current++;$('stickerInput').value='';renderSorry();}else{flowerTransition(()=>{showPage('letterPage');startLetter();});}}
+function flowerTransition(done){const layer=$('transition');layer.innerHTML='';layer.style.display='block';const flowers=['🌹','🌷','🌸','🌺','🌼','🪷','💐','🏵️','🌻','🥀','🌿'];for(let i=0;i<60;i++){const f=document.createElement('span');f.className='bloom';f.textContent=flowers[i%flowers.length];f.style.setProperty('--x',Math.random()*96+'%');f.style.setProperty('--y',Math.random()*92+'%');f.style.setProperty('--s',24+Math.random()*30+'px');f.style.setProperty('--d',Math.random()*.7+'s');layer.appendChild(f);}setTimeout(()=>{layer.style.display='none';done();},4400);}
+function startLetter(){const box=$('giftBox'),paper=$('letterPaper');box.classList.remove('open','slide');paper.classList.remove('show');$('letterText').textContent='';$('letterNext').style.display='none';$('letterStatus').textContent='The gift box is opening…';setTimeout(()=>box.classList.add('open'),500);setTimeout(()=>{box.classList.add('slide');paper.classList.add('show');$('letterStatus').textContent='Your letter is here ♡';typeLetter();},1700);}
+function typeLetter(){let i=0;const t=$('letterText');const timer=setInterval(()=>{t.textContent=letter.slice(0,++i);if(i>=letter.length){clearInterval(timer);$('letterNext').style.display='inline-block';}},22);}
+function goFlowers(){const rain=$('flowerRain');rain.style.display='block';const flowerSet=['🌹','🌷','🌸','🌺','🌼','🪷','💐','🏵️','🌻','🥀','🌿','🌾','🌱'];for(let i=0;i<150;i++){const f=document.createElement('span');f.className='rainFlower';f.textContent=flowerSet[i%flowerSet.length];f.style.setProperty('--x',Math.random()*100+'%');f.style.setProperty('--s',18+Math.random()*35+'px');f.style.setProperty('--t',3+Math.random()*4+'s');f.style.animationDelay=Math.random()*1.5+'s';rain.appendChild(f);}setTimeout(()=>{rain.style.display='none';rain.innerHTML='';showPage('heartPage');},5000);}
+function startMeter(){if(meterStarted)return;meterStarted=true;$('heartMessage').textContent='Tanha, your little heart wish is loading…';$('meterFill').style.width='97%';let n=0;const t=setInterval(()=>{n++;$('percent').textContent=n+'%';if(n>=97){clearInterval(t);heartParty();$('heartMessage').textContent='97% — Sending flowers and happy wishes to Tanha!';$('heartNext').style.display='inline-block';}},28);}
+function heartParty(){const layer=$('effectLayer');layer.style.display='block';const icons=['💗','💖','💕','🌸','🌷','🦋','✨','🌹','💐','🎆'];for(let i=0;i<95;i++){const s=document.createElement('span');s.className='float';s.textContent=icons[i%icons.length];s.style.left=Math.random()*100+'vw';s.style.fontSize=18+Math.random()*28+'px';s.style.animationDuration=3+Math.random()*5+'s';layer.appendChild(s);}setTimeout(()=>{layer.innerHTML='';layer.style.display='none';},8500);}
+function burst(items){const layer=$('effectLayer');layer.innerHTML='';layer.style.display='block';for(let i=0;i<85;i++){const s=document.createElement('span');s.className='float';s.textContent=items[i%items.length];s.style.left=Math.random()*100+'vw';s.style.fontSize=20+Math.random()*32+'px';s.style.animationDuration=3+Math.random()*5+'s';layer.appendChild(s);}setTimeout(()=>{layer.innerHTML='';layer.style.display='none';},8500);}
+function kissEffect(){burst(['😘','💋','💕','💗','💖','🌹']);}
+function sorryEffect(){burst(['SORRY','💗','🥺','❤️‍🩹','🌷']);}
+function loadSorryMedia(input){const file=input.files[0];if(!file)return;const url=URL.createObjectURL(file);const layer=$('effectLayer');layer.innerHTML='';layer.style.display='block';let el;if(file.type.startsWith('video/')){el=document.createElement('video');el.src=url;el.autoplay=true;el.loop=true;el.muted=true;el.playsInline=true;el.style.cssText='position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:112px;height:112px;object-fit:contain;border:4px solid white;border-radius:17px';layer.appendChild(el);el.play().catch(()=>{});}else{el=document.createElement('img');el.src=url;el.style.cssText='position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:112px;height:112px;object-fit:contain;border:4px solid white;border-radius:17px';layer.appendChild(el);}setTimeout(()=>{layer.innerHTML='';layer.style.display='none';},9000);}
+function openPhotos(){$('photoInput').click();}
+function showPhotos(input){const files=[...input.files].slice(0,25);const layer=$('photoLayer');layer.innerHTML='';if(!files.length)return;layer.style.display='block';files.forEach((file,i)=>{const img=document.createElement('img');img.className='photo';img.src=URL.createObjectURL(file);img.style.left=(Math.random()*78)+'vw';img.style.animationDelay=(i*.18)+'s';img.style.animationDuration=(5+Math.random()*3)+'s';layer.appendChild(img);});const close=document.createElement('button');close.textContent='Close ✕';close.style.cssText='position:fixed;top:15px;right:12px;z-index:3';close.onclick=()=>{layer.style.display='none';layer.innerHTML='';};layer.appendChild(close);}
+setInterval(()=>{if(document.hidden)return;const el=document.createElement('span');el.className='float';el.textContent=['🌸','🌷','✨','🦋','💗','🌹'][Math.floor(Math.random()*6)];el.style.left=Math.random()*100+'vw';el.style.fontSize=16+Math.random()*20+'px';el.style.animationDuration=7+Math.random()*7+'s';document.body.appendChild(el);setTimeout(()=>el.remove(),15000);},900);
+</script>
+</body>
+</html>
